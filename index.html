@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAFRUS RESTAURANT — ஹாஃப்ருஸ் உணவகம் | Cumbum, Tamil Nadu</title>
+  <meta name="description" content="Hafrus Restaurant in Cumbum, Tamil Nadu — Order dine-in dishes & reserve your table online with an exclusive 5% website booking privilege.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Bodoni Moda, Montserrat, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,800;1,6..96,700&amp;family=Cinzel:wght@700;800;900&amp;family=Montserrat:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090806',
+            'obsidian-card': '#110F0B',
+            'obsidian-elevated': '#18140E',
+            'gold-bright': '#FFE793',
+            'gold-mid': '#F5C84C',
+            'gold-deep': '#D4AF37',
+            'emerald-bright': '#10B981',
+            'emerald-deep': '#064E3B',
+            ivory: '#F7F3EA'
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            bodoni: ['"Bodoni Moda"', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+            tamil: ['"Noto Sans Tamil"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090806;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .text-gold-foil {
+      background: linear-gradient(135deg, #FFF3C4 0%, #FFE793 30%, #F5C84C 60%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-gold-foil {
+      background: linear-gradient(135deg, #FFE793 0%, #F5C84C 50%, #D4AF37 100%);
+      color: #090806;
+      box-shadow: 0 8px 28px rgba(245, 200, 76, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold-foil:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(245, 200, 76, 0.45);
+    }
+
+    .obsidian-glass {
+      background: rgba(17, 15, 11, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .shadow-gold-glow {
+      box-shadow: 0 0 28px rgba(245, 200, 76, 0.22);
+    }
+    .shadow-emerald-glow {
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.28);
+    }
+
+    /* Intro Transition Keyframes */
+    @keyframes flareSweep {
+      0% { transform: scaleX(0); opacity: 0; }
+      45% { transform: scaleX(1.1); opacity: 1; }
+      100% { transform: scaleX(1.6); opacity: 0; }
+    }
+    .animate-flare {
+      animation: flareSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floor Plan Table Hover & Selection */
+    .table-node {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .table-node:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+    .table-selected {
+      border-color: #10B981 !important;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(17, 15, 11, 0.95)) !important;
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.45) !important;
+    }
+
+    /* Hide all Owner/Edit controls from guests until Owner Mode is unlocked */
+    body:not(.owner-mode) .owner-only {
+      display: none !important;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #090806; }
+    ::-webkit-scrollbar-thumb { background: #3A311E; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-gold-mid selection:text-obsidian">
+
+  <!-- ==================== 1. UNOBSTRUCTED FULL-BLEED INTRO OVERLAY ==================== -->
+  <div id="intro-overlay" class="fixed inset-0 z-[100] bg-obsidian overflow-hidden flex flex-col justify-end items-center transition-opacity duration-700">
+    <!-- Hosted Intro Video -->
+    <video id="intro-video" src="./assets/intro.mp4" class="absolute inset-0 w-full h-full object-cover" autoplay muted playsinline preload="auto"></video>
+    <!-- Fallback Animated Bokeh Canvas -->
+    <canvas id="intro-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <!-- Gentle Bottom-Only Scrim so Video Stays Crystal Clear -->
+    <div class="absolute inset-x-0 bottom-0 h-[48vh] bg-gradient-to-t from-[#090806] via-[#090806]/75 to-transparent pointer-events-none"></div>
+
+    <!-- Top-Right Intro Controls -->
+    <div class="absolute top-5 right-5 z-20 flex flex-wrap items-center justify-end gap-2.5">
+      <label class="owner-only cursor-pointer px-3.5 py-2 rounded-xl bg-obsidian-card/85 border border-gold-deep/50 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-bright hover:border-emerald-bright hover:text-white transition-all">
+        <input id="intro-video-input" type="file" accept="video/mp4,video/webm" class="hidden">
+        Preview New Intro (.mp4)
+      </label>
+      <button id="skip-intro-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-deep/60 border border-emerald-bright/70 text-[11px] font-bold uppercase tracking-[0.16em] text-white hover:bg-emerald-bright hover:text-obsidian transition-all">
+        Skip Intro →
+      </button>
+    </div>
+
+    <!-- Horizontal Golden Light Flare (Triggers on Transition) -->
+    <div id="intro-flare" class="hidden absolute top-1/2 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-gold-bright to-transparent shadow-[0_0_30px_#FFE793] pointer-events-none z-20"></div>
+
+    <!-- Lower-Third Brand Block (Glides Upward on Transition) -->
+    <div id="intro-brand-block" class="relative z-10 w-full max-w-2xl px-6 pb-12 sm:pb-16 text-center transition-all duration-700 ease-out">
+      <h1 class="font-cinzel font-black text-5xl sm:text-7xl md:text-8xl tracking-[0.22em] text-gold-foil drop-shadow-[0_6px_28px_rgba(245,200,76,0.35)]">
+        HAFRUS
+      </h1>
+      <p class="font-cinzel font-bold text-sm sm:text-lg tracking-[0.34em] text-white mt-2">
+        RESTAURANT · <span class="font-tamil text-gold-bright tracking-normal">ஹாஃப்ருஸ்</span>
+      </p>
+
+      <!-- Sleek Gold-Emerald Progress Bar -->
+      <div class="mt-6 mx-auto w-[78%] max-w-sm">
+        <div class="h-1.5 w-full rounded-full bg-white/15 overflow-hidden border border-gold-deep/30">
+          <div id="intro-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-gold-deep via-gold-bright to-emerald-bright transition-all duration-100"></div>
+        </div>
+        <p id="intro-status-text" class="mt-2.5 text-[10px] font-bold uppercase tracking-[0.26em] text-gold-bright/80">
+          Preparing Royal Dining Experience
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STICKY OBSIDIAN GLASS NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 obsidian-glass border-b border-gold-deep/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Monogram + Name -->
+      <a href="#hero" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 rounded-full bg-obsidian border border-gold-mid/80 shadow-gold-glow flex items-center justify-center group-hover:scale-105 transition-transform">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HF Monogram">
+            <defs>
+              <linearGradient id="hfGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF3C4"></stop>
+                <stop offset="50%" stop-color="#F5C84C"></stop>
+                <stop offset="100%" stop-color="#D4AF37"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="28" stroke="url(#hfGold)" stroke-width="2.2"></circle>
+            <circle cx="32" cy="32" r="23" stroke="#10B981" stroke-width="1" stroke-dasharray="4 4"></circle>
+            <text x="32" y="39" text-anchor="middle" fill="url(#hfGold)" font-family="Cinzel, serif" font-weight="900" font-size="21" letter-spacing="1">HF</text>
+          </svg>
+        </div>
+        <div>
+          <span class="font-cinzel font-black tracking-[0.22em] text-base sm:text-lg text-gold-foil block leading-none">HAFRUS</span>
+          <span class="font-tamil text-[11px] font-bold text-ivory/90 block mt-1 tracking-wide">ஹாஃப்ருஸ்</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-[0.18em] text-white">
+        <a href="#signatures" class="hover:text-gold-bright transition-colors">Signatures</a>
+        <a href="#offers" class="hover:text-gold-bright transition-colors">Offers</a>
+        <a href="#connect" class="hover:text-gold-bright transition-colors">Connect</a>
+        <a href="#booking-hub" class="hover:text-gold-bright transition-colors">Order &amp; Reserve</a>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button onclick="openMenuEditorModal()" type="button" class="owner-only px-3 py-2 rounded-xl bg-obsidian-elevated border border-gold-mid/70 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-gold-bright hover:bg-gold-mid hover:text-obsidian transition-all">
+          ✎ Edit Menu
+        </button>
+        <button onclick="openOwnerModal()" type="button" class="owner-only px-3 py-2 rounded-xl bg-obsidian-elevated border border-emerald-bright/60 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-bright hover:bg-emerald-bright hover:text-obsidian transition-all">
+          Timings &amp; Links
+        </button>
+        <button onclick="downloadLiveWebsite()" type="button" class="owner-only px-3 py-2 rounded-xl bg-emerald-bright text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-obsidian hover:bg-gold-bright transition-all shadow-emerald-glow">
+          ⇩ Download Live Site
+        </button>
+        <button onclick="exitOwnerMode()" type="button" class="owner-only px-2.5 py-2 rounded-xl bg-red-950/70 border border-red-500/60 text-[10px] font-bold uppercase tracking-wider text-red-300 hover:bg-red-500 hover:text-white transition-all">
+          Lock
+        </button>
+        <button onclick="replayIntro()" type="button" class="px-3 py-2 rounded-xl bg-obsidian-elevated border border-gold-deep/50 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-gold-bright hover:border-gold-bright hover:text-white transition-all">
+          Replay Intro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2B. HERO SECTION ==================== -->
+    <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden px-4 sm:px-6 py-16 border-b border-gold-deep/25">
+      <!-- Animated Golden-Emerald Orbital Particles Canvas -->
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(245,200,76,0.14)_0%,rgba(16,185,129,0.08)_38%,rgba(9,8,6,0.92)_80%)] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto text-center">
+        <!-- 5-Option Interactive Top Caption Switcher (Owner Mode Only) -->
+        <div class="mb-6">
+          <div class="owner-only inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-obsidian-card/90 border border-gold-deep/40 mb-4">
+            <span class="px-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-gold-bright/80">Caption:</span>
+            <button type="button" onclick="setHeroCaption(0)" data-cap="0" class="cap-btn px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider bg-emerald-bright text-obsidian transition-all">01 Official</button>
+            <button type="button" onclick="setHeroCaption(1)" data-cap="1" class="cap-btn px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider text-ivory/80 hover:text-gold-bright transition-all">02 Royal</button>
+            <button type="button" onclick="setHeroCaption(2)" data-cap="2" class="cap-btn px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider text-ivory/80 hover:text-gold-bright transition-all">03 Cumbum</button>
+            <button type="button" onclick="setHeroCaption(3)" data-cap="3" class="cap-btn px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider text-ivory/80 hover:text-gold-bright transition-all">04 Heritage</button>
+            <button type="button" onclick="setHeroCaption(4)" data-cap="4" class="cap-btn px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider text-ivory/80 hover:text-gold-bright transition-all">05 Feast</button>
+          </div>
+          <div class="block">
+            <div class="inline-block px-5 py-2 rounded-full bg-obsidian-elevated/90 border border-gold-mid/55 shadow-gold-glow">
+              <p id="hero-caption-text" class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-gold-bright">GOOD FOOD • GREAT AMBIENCE • UNFORGETTABLE MOMENTS</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Brand Title -->
+        <h1 class="font-cinzel font-black text-6xl sm:text-8xl md:text-9xl tracking-[0.2em] text-gold-foil drop-shadow-[0_10px_35px_rgba(245,200,76,0.3)] leading-none">
+          HAFRUS
+        </h1>
+        <p class="font-cinzel font-bold text-lg sm:text-2xl md:text-3xl tracking-[0.38em] text-white mt-3">
+          RESTAURANT
+        </p>
+        <p class="font-tamil font-bold text-base sm:text-lg text-gold-bright mt-3 tracking-wide">
+          ஹாஃப்ருஸ் உணவகம் • <span class="font-sans text-ivory/90">Cumbum, Tamil Nadu</span>
+        </p>
+
+        <!-- Live Restaurant Timings Badge -->
+        <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian-card/85 border border-emerald-bright/45 text-[11px] font-bold tracking-[0.14em] text-ivory">
+          <span class="w-2 h-2 rounded-full bg-emerald-bright animate-pulse"></span>
+          <span id="hero-timings-display">Open Daily: 12:00 PM – 10:30 PM</span>
+        </div>
+
+        <!-- Decorative Gold & Emerald Divider -->
+        <div class="flex items-center justify-center gap-3 my-7">
+          <div class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold-mid"></div>
+          <span class="w-2.5 h-2.5 rotate-45 bg-emerald-bright shadow-emerald-glow"></span>
+          <div class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold-mid"></div>
+        </div>
+
+        <!-- Hero CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#signatures" class="btn-gold-foil w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-xs sm:text-sm uppercase tracking-[0.18em]">
+            Explore Signature Dishes ↓
+          </a>
+          <a href="#booking-hub" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-obsidian-card/90 border-2 border-emerald-bright/70 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-white hover:bg-emerald-bright hover:text-obsidian shadow-emerald-glow transition-all">
+            Order &amp; Reserve (5% Off) →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BRIGHT SUNLIT NATURE 5 SIGNATURE DISHES SHOWCASE ==================== -->
+    <section id="signatures" class="min-h-[460vh] relative border-b border-gold-deep/25 bg-[#F9F6EC]">
+      <!-- Smooth Cinematic Top Transition Edge (Dark Hero -> Bright Nature) -->
+      <div class="absolute top-0 inset-x-0 h-28 bg-gradient-to-b from-[#090806] via-[#090806]/55 to-transparent pointer-events-none z-30"></div>
+      <!-- Smooth Cinematic Bottom Transition Edge (Bright Nature -> Dark Offers) -->
+      <div class="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-[#090806] via-[#090806]/55 to-transparent pointer-events-none z-30"></div>
+
+      <div class="sticky top-0 h-screen overflow-hidden flex items-center justify-center">
+        <!-- Dynamic Per-Dish Bright Daylight Nature Mood Backdrop -->
+        <div id="sig-mood-bg" class="absolute inset-0 pointer-events-none transition-all duration-700"></div>
+
+        <!-- Optional Owner-Uploaded AI Nature Background Video -->
+        <video id="sig-nature-video" class="hidden absolute inset-0 w-full h-full object-cover z-[1]" autoplay loop muted playsinline></video>
+        <div id="sig-video-mist" class="hidden absolute inset-0 bg-gradient-to-b from-[#FFFDF5]/50 via-[#F9ECCB]/35 to-[#D9F3E4]/55 backdrop-blur-[1px] pointer-events-none z-[1]"></div>
+
+        <!-- Lively 60fps Procedural Sunlit Nature Motion-Graphics Canvas -->
+        <canvas id="sig-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
+
+        <!-- Top Controls inside Sticky Viewport -->
+        <div class="absolute top-20 inset-x-4 sm:inset-x-8 z-20 flex flex-wrap items-center justify-between gap-2 max-w-7xl mx-auto pointer-events-auto">
+          <span class="px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-emerald-800/25 text-[10px] font-bold uppercase tracking-[0.22em] text-[#065F46] shadow-sm">
+            Signature Culinary Showcase • Scroll to Explore
+          </span>
+          <div class="owner-only flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-white/85 backdrop-blur-md border border-emerald-800/30 text-[11px] font-bold uppercase tracking-[0.14em] text-[#065F46] hover:bg-[#047857] hover:text-white shadow-sm transition-all">
+              <input id="sig-nature-video-input" type="file" accept="video/mp4,video/webm" class="hidden">
+              Upload Nature BG Video (.mp4)
+            </label>
+            <button id="sig-nature-reset-btn" onclick="resetNatureBgVideo()" type="button" class="hidden px-3 py-2 rounded-xl bg-white/85 backdrop-blur-md border border-amber-700/35 text-[11px] font-bold uppercase tracking-[0.12em] text-[#78350F] hover:bg-[#12100B] hover:text-[#FFE793] shadow-sm transition-all">
+              Use Motion Art
+            </button>
+            <button onclick="openSigEditorModal()" type="button" class="px-4 py-2 rounded-xl bg-[#12100B] border border-[#D4AF37] text-[11px] font-bold uppercase tracking-[0.15em] text-[#FFE793] hover:bg-[#047857] hover:text-white hover:border-[#047857] shadow-md transition-all">
+              ✎ Edit 5 Signatures
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Showcase Stage -->
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 pt-12">
+          <!-- Left Copy Slot (Even Acts: 0, 2, 4) -->
+          <div id="sig-copy-left" class="lg:col-span-4 text-center lg:text-left transition-all duration-500">
+            <span id="sig-label-l" class="inline-block px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-emerald-700/25 text-[11px] font-bold uppercase tracking-[0.24em] text-[#047857] shadow-sm mb-3">01 / THE STARTER</span>
+            <h2 id="sig-name-l" class="font-bodoni italic font-extrabold text-3xl sm:text-5xl text-[#14110C] leading-tight mb-3 drop-shadow-[0_2px_14px_rgba(255,255,255,0.9)]">Cream of Chicken Soup</h2>
+            <p id="sig-desc-l" class="text-xs sm:text-sm font-medium text-[#2C261E] leading-relaxed mb-5 bg-white/65 backdrop-blur-md border border-amber-800/15 rounded-2xl p-4 shadow-sm">Velvety slow-simmered chicken broth finished with fresh cream, crushed pepper, and aromatic herbs.</p>
+            <div class="flex items-center justify-center lg:justify-start gap-4">
+              <span id="sig-price-l" class="font-cinzel font-black text-3xl text-[#1A150E] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]">₹120</span>
+              <button onclick="addActiveSignatureToOrder()" type="button" class="px-6 py-3 rounded-xl bg-[#12100B] text-[#FFE793] border-2 border-[#D4AF37] hover:bg-[#047857] hover:text-white hover:border-[#047857] text-xs font-bold uppercase tracking-[0.16em] shadow-lg transition-all">
+                + Add to Order
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Sculpted Golden Circular Dish Frame -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center">
+            <div class="relative flex items-center justify-center">
+              <!-- Outer Delicate Botanical Gold Halo Ring -->
+              <div class="absolute -inset-4 rounded-full border border-dashed border-[#047857]/35 animate-[spin_28s_linear_infinite] pointer-events-none"></div>
+              <div id="sig-frame" class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full p-2 bg-gradient-to-br from-[#FFE793] via-[#D4AF37] to-[#10B981] shadow-[0_25px_70px_rgba(16,80,55,0.28)] transition-transform duration-300 ease-out">
+                <div class="w-full h-full rounded-full overflow-hidden bg-[#18140E] relative border-4 border-[#FFFDF5]">
+                  <img id="sig-img" src="./assets/sig-soup.jpg" alt="Signature Dish" class="w-full h-full object-cover transition-transform duration-500">
+                  <div class="absolute inset-0 bg-gradient-to-tr from-[#14110C]/20 via-transparent to-[#FFFDF5]/20 pointer-events-none"></div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-5 px-4 py-1 rounded-full bg-white/80 backdrop-blur-md border border-emerald-800/25 text-[10px] font-bold uppercase tracking-[0.26em] text-[#065F46] shadow-sm">
+              Dish <span id="sig-counter" class="text-[#14110C] font-black">01</span> / 05
+            </p>
+          </div>
+
+          <!-- Right Copy Slot (Odd Acts: 1, 3) -->
+          <div id="sig-copy-right" class="lg:col-span-4 text-center lg:text-right transition-all duration-500 hidden lg:block opacity-0 pointer-events-none">
+            <span id="sig-label-r" class="inline-block px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-emerald-700/25 text-[11px] font-bold uppercase tracking-[0.24em] text-[#047857] shadow-sm mb-3">01 / THE STARTER</span>
+            <h2 id="sig-name-r" class="font-bodoni italic font-extrabold text-3xl sm:text-5xl text-[#14110C] leading-tight mb-3 drop-shadow-[0_2px_14px_rgba(255,255,255,0.9)]">Cream of Chicken Soup</h2>
+            <p id="sig-desc-r" class="text-xs sm:text-sm font-medium text-[#2C261E] leading-relaxed mb-5 bg-white/65 backdrop-blur-md border border-amber-800/15 rounded-2xl p-4 shadow-sm">Velvety slow-simmered chicken broth finished with fresh cream, crushed pepper, and aromatic herbs.</p>
+            <div class="flex items-center justify-center lg:justify-end gap-4">
+              <button onclick="addActiveSignatureToOrder()" type="button" class="px-6 py-3 rounded-xl bg-[#12100B] text-[#FFE793] border-2 border-[#D4AF37] hover:bg-[#047857] hover:text-white hover:border-[#047857] text-xs font-bold uppercase tracking-[0.16em] shadow-lg transition-all">
+                + Add to Order
+              </button>
+              <span id="sig-price-r" class="font-cinzel font-black text-3xl text-[#1A150E] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)]">₹120</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clickable 5-Dot Vertical Progress Rail (Right Edge) -->
+        <div id="sig-rail" class="absolute right-4 sm:right-7 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-3.5 px-2 py-3 rounded-full bg-white/65 backdrop-blur-md border border-emerald-800/20 shadow-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. EXCLUSIVE OFFERS VIDEO SHOWCASE ==================== -->
+    <section id="offers" class="relative min-h-[90vh] flex flex-col justify-end overflow-hidden px-4 sm:px-6 pt-24 pb-10 sm:pb-14 border-b border-gold-deep/25 bg-obsidian">
+      <canvas id="offer-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <!-- Full-Brightness Crystal-Clear Offer Video -->
+      <video id="offer-video" class="hidden absolute inset-0 w-full h-full object-cover opacity-100 z-[1]" loop muted playsinline></video>
+      <!-- Light Top Edge Fade for Controls Legibility -->
+      <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#090806]/65 to-transparent pointer-events-none z-[2]"></div>
+      <!-- Bottom-Only Gentle Scrim so Upper & Center Video Stays 100% Clear -->
+      <div id="offer-scrim" class="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#090806] via-[#090806]/65 to-transparent pointer-events-none z-[2]"></div>
+
+      <!-- Top Offer Video Controls -->
+      <div class="absolute top-6 right-6 z-20 flex flex-wrap items-center justify-end gap-2">
+        <label class="owner-only cursor-pointer px-3.5 py-2 rounded-xl bg-obsidian-card/85 backdrop-blur-md border border-gold-deep/55 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-bright hover:border-emerald-bright hover:text-white transition-all">
+          <input id="offer-video-input" type="file" accept="video/mp4,video/webm" class="hidden">
+          Upload Offer Video (.mp4)
+        </label>
+        <button id="offer-play-btn" onclick="toggleOfferPlay()" type="button" class="hidden px-3 py-2 rounded-xl bg-obsidian-card/85 backdrop-blur-md border border-gold-deep/50 text-[11px] font-bold text-white hover:border-gold-bright">Pause</button>
+        <button id="offer-mute-btn" onclick="toggleOfferMute()" type="button" class="hidden px-3 py-2 rounded-xl bg-obsidian-card/85 backdrop-blur-md border border-gold-deep/50 text-[11px] font-bold text-white hover:border-gold-bright">Unmute</button>
+        <button id="offer-text-toggle-btn" onclick="toggleOfferOverlay()" type="button" class="hidden px-3 py-2 rounded-xl bg-obsidian-card/85 backdrop-blur-md border border-gold-deep/50 text-[11px] font-bold text-gold-bright hover:border-emerald-bright hover:text-white">Hide Text</button>
+        <button onclick="openOwnerModal()" type="button" class="owner-only px-3.5 py-2 rounded-xl bg-obsidian-card/85 backdrop-blur-md border border-emerald-bright/60 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-bright hover:bg-emerald-bright hover:text-obsidian transition-all">
+          ✎ Edit Offer
+        </button>
+      </div>
+
+      <!-- Sleek Lower-Third Cinema Offer Bar (Leaves Video Completely Unobstructed) -->
+      <div id="offer-content-bar" class="relative z-10 w-full max-w-6xl mx-auto transition-all duration-500">
+        <div class="rounded-3xl bg-[#090806]/55 backdrop-blur-md border border-gold-mid/40 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-end justify-between gap-5 shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
+          <div class="text-left max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+              <span id="offer-badge-display" class="inline-block px-3.5 py-1 rounded-full bg-emerald-deep/75 border border-emerald-bright/80 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-bright">WEBSITE BOOKING PRIVILEGE</span>
+              <span id="offer-promo-display" class="inline-block px-3.5 py-1 rounded-full bg-gold-mid/20 border border-gold-mid/60 text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-gold-bright">FLAT 5% OFF • APPLIED ON WEBSITE BOOKINGS</span>
+            </div>
+            <h2 id="offer-title-display" class="font-cinzel font-black text-2xl sm:text-4xl text-gold-foil tracking-wider drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)] mb-2">5% OFF DINE-IN PRE-ORDER</h2>
+            <p id="offer-desc-display" class="text-xs sm:text-sm text-ivory/90 leading-relaxed">Book your table and pre-order your meal directly through the official Hafrus website to receive a flat 5% discount automatically. Special seasonal offer videos coming soon.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <a href="#booking-hub" class="btn-gold-foil px-6 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-[0.16em] whitespace-nowrap text-center">
+              BOOK NOW &amp; SAVE 5% →
+            </a>
+            <button onclick="grabOfferOnWhatsApp()" type="button" class="px-5 py-3.5 rounded-2xl bg-obsidian/80 border border-gold-deep/60 text-xs font-bold uppercase tracking-[0.14em] text-gold-bright hover:border-emerald-bright hover:text-white transition-all whitespace-nowrap">
+              Claim on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CONNECT & VISIT HAFRUS STRIP ==================== -->
+    <section id="connect" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-gold-deep/25 bg-gradient-to-b from-obsidian via-obsidian-card to-obsidian">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-mid/15 border border-gold-deep/45 text-[10px] font-bold uppercase tracking-[0.22em] text-gold-bright mb-3">
+              Stay Connected • Cumbum, Tamil Nadu
+            </span>
+            <h2 class="font-cinzel font-black text-2xl sm:text-4xl text-white tracking-wider">
+              CONNECT &amp; VISIT <span class="text-gold-foil">HAFRUS</span>
+            </h2>
+          </div>
+          <button onclick="openOwnerModal()" type="button" class="owner-only self-start sm:self-auto px-4 py-2 rounded-xl bg-obsidian-elevated border border-gold-deep/45 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-bright hover:border-emerald-bright hover:text-white transition-all">
+            ✎ Edit Social &amp; Map Links
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Instagram -->
+          <a id="link-instagram" href="https://www.instagram.com/hafrus_restaurant" target="_blank" rel="noopener noreferrer" class="group obsidian-glass rounded-3xl p-6 border border-gold-deep/40 hover:border-gold-bright hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-gold-mid/15 border border-gold-mid/50 flex items-center justify-center text-gold-bright font-bold text-lg">IG</span>
+                <span class="px-3 py-1 rounded-full bg-gold-mid/15 border border-gold-deep/45 text-[10px] font-bold uppercase tracking-widest text-gold-bright">Instagram</span>
+              </div>
+              <h3 class="font-bodoni font-extrabold text-2xl text-white mb-1">@hafrus_restaurant</h3>
+              <p class="text-xs sm:text-sm text-ivory/75 mb-6">Follow our kitchen reels, daily specials &amp; fresh dum drops.</p>
+            </div>
+            <div class="pt-3 border-t border-gold-deep/20 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-bright">
+              <span>Follow on Instagram</span><span>↗</span>
+            </div>
+          </a>
+
+          <!-- WhatsApp Channel -->
+          <a id="link-wachannel" href="https://whatsapp.com/channel/0029VbDjRPnKbYMFvK5Wmh30" target="_blank" rel="noopener noreferrer" class="group obsidian-glass rounded-3xl p-6 border border-emerald-bright/45 hover:border-emerald-bright hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-emerald-deep/50 border border-emerald-bright/65 flex items-center justify-center text-emerald-bright font-bold text-lg">WA</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-deep/50 border border-emerald-bright/65 text-[10px] font-bold uppercase tracking-widest text-emerald-bright">WhatsApp Channel</span>
+              </div>
+              <h3 class="font-bodoni font-extrabold text-2xl text-white mb-1">Join Hafrus Updates</h3>
+              <p class="text-xs sm:text-sm text-ivory/75 mb-6">Instant alerts on fresh dum batches &amp; weekend offers.</p>
+            </div>
+            <div class="pt-3 border-t border-gold-deep/20 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-bright">
+              <span>Join WhatsApp Channel</span><span>↗</span>
+            </div>
+          </a>
+
+          <!-- Google Maps -->
+          <a id="link-maps" href="https://www.google.com/maps/place/Hafrus+restaurant/@9.7233633,77.2719764,17z/data=!4m8!3m7!1s0x3b0701007e7d006b:0x3453cb8fc3b46617!8m2!3d9.723358!4d77.2745513!9m1!1b1!16s%2Fg%2F11zc4lvhrj?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="group obsidian-glass rounded-3xl p-6 border border-gold-deep/45 hover:border-gold-bright hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-2xl bg-gold-mid/15 border border-gold-mid/55 flex items-center justify-center text-gold-bright font-bold text-lg">◉</span>
+                <span class="px-3 py-1 rounded-full bg-gold-mid/15 border border-gold-deep/45 text-[10px] font-bold uppercase tracking-widest text-gold-bright">Google Maps</span>
+              </div>
+              <h3 class="font-bodoni font-extrabold text-2xl text-white mb-1">Hafrus Restaurant, Cumbum</h3>
+              <p class="text-xs sm:text-sm text-ivory/75 mb-2">Get live directions to our dining hall in Cumbum, Tamil Nadu.</p>
+              <p id="connect-timings-display" class="text-[11px] font-bold text-emerald-bright mb-4">Open Daily: 12:00 PM – 10:30 PM</p>
+            </div>
+            <div class="pt-3 border-t border-gold-deep/20 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gold-bright">
+              <span>Open in Google Maps</span><span>↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. UNIFIED MENU & TABLE RESERVATION HUB ==================== -->
+    <section id="booking-hub" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 pb-36">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-deep/45 border border-emerald-bright/65 text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-bright mb-3">
+            Combined Dine-In Pre-Order &amp; Table Booking • 5% Website Off
+          </span>
+          <h2 class="font-cinzel font-black text-3xl sm:text-5xl text-gold-foil tracking-wider mb-3">
+            ORDER &amp; RESERVE YOUR TABLE
+          </h2>
+          <p class="text-xs sm:text-sm text-ivory/80">
+            Complete both steps below: select at least <strong class="text-gold-bright">1 dish</strong> from our course-sorted menu (Starter to Dessert) and reserve your <strong class="text-emerald-bright">table at least 2 days in advance</strong> to unlock your <strong class="text-gold-bright">5% website offer</strong>.
+          </p>
+        </div>
+
+        <!-- 2-Tab Switcher -->
+        <div class="max-w-2xl mx-auto grid grid-cols-2 gap-3 p-2 rounded-2xl bg-obsidian-card border border-gold-deep/45 mb-10">
+          <button id="tab-btn-menu" onclick="switchHubTab('menu')" type="button" class="py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.14em] bg-gradient-to-r from-gold-bright to-gold-deep text-obsidian transition-all">
+            1. Choose Menu (<span id="tab-dish-count">0</span>)
+          </button>
+          <button id="tab-btn-table" onclick="switchHubTab('table')" type="button" class="py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.14em] text-ivory/80 hover:text-gold-bright transition-all">
+            2. Reserve Table (<span id="tab-table-badge">None</span>)
+          </button>
+        </div>
+
+        <!-- ===== TAB 1: MENU (AVAILABLE ITEMS ONLY + CUSTOM REQUESTS) ===== -->
+        <div id="hub-tab-menu" class="space-y-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-3xl bg-obsidian-card border border-gold-deep/35">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-deep/50 border border-emerald-bright/70 text-[11px] font-bold uppercase tracking-[0.15em] text-emerald-bright">
+                <span class="w-2 h-2 rounded-full bg-emerald-bright animate-pulse"></span>
+                All-Time Available Dishes (Starter → Dessert)
+              </span>
+              <button onclick="openCustomDishModal()" type="button" class="px-4 py-2 rounded-xl bg-gold-mid/15 border border-gold-mid/65 text-xs font-bold uppercase tracking-[0.12em] text-gold-bright hover:bg-gold-mid hover:text-obsidian transition-all">
+                ✨ Request Specialty / Unavailable Dish
+              </button>
+              <button onclick="openMenuEditorModal()" type="button" class="owner-only px-4 py-2 rounded-xl bg-emerald-deep/60 border border-emerald-bright text-xs font-bold uppercase tracking-[0.12em] text-white hover:bg-emerald-bright hover:text-obsidian transition-all">
+                ✎ Edit Menu &amp; Availability
+              </button>
+            </div>
+            <input id="menu-search" type="text" placeholder="Search available dishes..." oninput="renderMenuGrid()" class="w-full lg:w-72 rounded-xl bg-obsidian border border-gold-deep/45 px-4 py-2.5 text-xs font-semibold text-white placeholder-ivory/45 focus:outline-none focus:border-emerald-bright">
+          </div>
+
+          <!-- Category Filter Pills (Starter -> Dessert) -->
+          <div id="menu-categories" class="flex flex-wrap items-center gap-2"></div>
+
+          <!-- Available Menu Grid -->
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+          <!-- Active Custom / Unavailable Requests Banner (if any added) -->
+          <div id="custom-requests-box" class="hidden p-5 rounded-3xl bg-obsidian-card border border-gold-mid/55">
+            <h3 class="font-cinzel font-bold text-sm uppercase tracking-[0.18em] text-gold-bright mb-3">Your Specialty / Custom Dish Requests</h3>
+            <div id="custom-requests-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- ===== TAB 2: EXACT ARCHITECTURAL FLOOR PLAN + 2-DAY ADVANCE FORM ===== -->
+        <div id="hub-tab-table" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Exact Architectural Floor Plan -->
+          <div class="lg:col-span-7 obsidian-glass rounded-3xl border border-gold-deep/45 p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="font-cinzel font-black text-lg sm:text-xl text-gold-foil tracking-wider">EXACT FLOOR PLAN</h3>
+                <p class="text-[11px] text-ivory/75">T1–T6: 4-Seaters • T7–T11: 6-Seaters • Tap a table to select</p>
+              </div>
+              <div class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-wider">
+                <span class="flex items-center gap-1.5 text-gold-bright"><span class="w-3 h-3 rounded border border-gold-mid bg-obsidian-elevated"></span> Available</span>
+                <span class="flex items-center gap-1.5 text-emerald-bright"><span class="w-3 h-3 rounded border border-emerald-bright bg-emerald-deep/60"></span> Selected</span>
+              </div>
+            </div>
+
+            <!-- Floor Plan Architecture Grid -->
+            <div class="grid grid-cols-12 gap-3 p-4 rounded-2xl bg-obsidian border-2 border-gold-deep/40">
+              <!-- Main Dining Hall (Left 9 Cols) -->
+              <div class="col-span-9 space-y-3 border-r-2 border-gold-deep/40 pr-3">
+                <!-- Upper Dining Hall Label -->
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-bright/75 text-center">Upper Dining Hall</div>
+                <!-- Row 1: T9, T10, T11 (6-Seaters) -->
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" onclick="selectTable('T9', 6)" data-table="T9" class="table-node h-20 rounded-xl bg-obsidian-elevated border-2 border-gold-deep/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-gold-bright">T9</span>
+                    <span class="text-[10px] font-bold text-ivory/80">6-Seater</span>
+                  </button>
+                  <button type="button" onclick="selectTable('T10', 6)" data-table="T10" class="table-node h-20 rounded-xl bg-obsidian-elevated border-2 border-gold-deep/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-gold-bright">T10</span>
+                    <span class="text-[10px] font-bold text-ivory/80">6-Seater</span>
+                  </button>
+                  <button type="button" onclick="selectTable('T11', 6)" data-table="T11" class="table-node h-20 rounded-xl bg-obsidian-elevated border-2 border-gold-deep/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-gold-bright">T11</span>
+                    <span class="text-[10px] font-bold text-ivory/80">6-Seater</span>
+                  </button>
+                </div>
+
+                <!-- Row 2: T8 (6-Seater), T7 (6-Seater), T6 (4-Seater) -->
+                <div class="grid grid-cols-3 gap-2.5 items-end">
+                  <button type="button" onclick="selectTable('T8', 6)" data-table="T8" class="table-node h-20 rounded-xl bg-obsidian-elevated border-2 border-gold-deep/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-gold-bright">T8</span>
+                    <span class="text-[10px] font-bold text-ivory/80">6-Seater</span>
+                  </button>
+                  <button type="button" onclick="selectTable('T7', 6)" data-table="T7" class="table-node h-20 rounded-xl bg-obsidian-elevated border-2 border-gold-deep/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-gold-bright">T7</span>
+                    <span class="text-[10px] font-bold text-ivory/80">6-Seater</span>
+                  </button>
+                  <button type="button" onclick="selectTable('T6', 4)" data-table="T6" class="table-node h-16 rounded-xl bg-obsidian-elevated border-2 border-gold-mid/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-white">T6</span>
+                    <span class="text-[10px] font-bold text-emerald-bright">4-Seater</span>
+                  </button>
+                </div>
+
+                <!-- Horizontal Partition Wall -->
+                <div class="py-1 flex items-center gap-2">
+                  <div class="h-1.5 flex-1 rounded-full bg-gold-deep/75"></div>
+                  <span class="text-[9px] font-bold uppercase tracking-widest text-gold-bright/80">Partition Wall</span>
+                  <div class="h-1.5 flex-1 rounded-full bg-gold-deep/75"></div>
+                </div>
+
+                <!-- Lower Dining Hall Label -->
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-bright/75 text-center">Lower Dining Hall</div>
+                <!-- Row 3: T3, T4, T5 (4-Seaters) -->
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" onclick="selectTable('T3', 4)" data-table="T3" class="table-node h-16 rounded-xl bg-obsidian-elevated border-2 border-gold-mid/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-white">T3</span>
+                    <span class="text-[10px] font-bold text-emerald-bright">4-Seater</span>
+                  </button>
+                  <button type="button" onclick="selectTable('T4', 4)" data-table="T4" class="table-node h-16 rounded-xl bg-obsidian-elevated border-2 border-gold-mid/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-white">T4</span>
+                    <span class="text-[10px] font-bold text-emerald-bright">4-Seater</span>
+                  </button>
+                  <button type="button" onclick="selectTable('T5', 4)" data-table="T5" class="table-node h-16 rounded-xl bg-obsidian-elevated border-2 border-gold-mid/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-white">T5</span>
+                    <span class="text-[10px] font-bold text-emerald-bright">4-Seater</span>
+                  </button>
+                </div>
+
+                <!-- Row 4: T2, T1 (4-Seaters) -->
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" onclick="selectTable('T2', 4)" data-table="T2" class="table-node h-16 rounded-xl bg-obsidian-elevated border-2 border-gold-mid/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-white">T2</span>
+                    <span class="text-[10px] font-bold text-emerald-bright">4-Seater</span>
+                  </button>
+                  <button type="button" onclick="selectTable('T1', 4)" data-table="T1" class="table-node h-16 rounded-xl bg-obsidian-elevated border-2 border-gold-mid/65 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-black text-base text-white">T1</span>
+                    <span class="text-[10px] font-bold text-emerald-bright">4-Seater</span>
+                  </button>
+                  <div class="h-16 rounded-xl border border-dashed border-gold-deep/25 flex items-center justify-center text-[9px] uppercase tracking-widest text-ivory/40">
+                    Walkway
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Corridor: HAND WASH & RESTROOM -->
+              <div class="col-span-3 flex flex-col justify-center items-center gap-4 pl-1">
+                <div class="w-full py-4 px-2 rounded-xl bg-obsidian-elevated border border-gold-deep/55 text-center">
+                  <span class="font-cinzel font-bold text-[10px] tracking-wider text-gold-bright block">HAND WASH</span>
+                </div>
+                <div class="w-full py-3 px-2 rounded-xl bg-emerald-deep/35 border border-emerald-bright/60 text-center">
+                  <span class="text-lg text-emerald-bright block leading-none">→</span>
+                  <span class="font-cinzel font-bold text-[10px] tracking-wider text-white block mt-1">RESTROOM</span>
+                </div>
+              </div>
+
+              <!-- Bottom Zone: GRAND ENTRANCE, RECEPTION, FROZEN DESSERT COUNTER, WAITING AREA -->
+              <div class="col-span-12 pt-3 border-t-2 border-gold-deep/40 grid grid-cols-12 gap-2.5 items-center">
+                <div class="col-span-4 space-y-2">
+                  <div class="px-2.5 py-1.5 rounded-lg bg-gold-mid/20 border border-gold-mid/60 text-center">
+                    <span class="font-cinzel font-black text-[9px] sm:text-[10px] tracking-widest text-gold-bright">GRAND ENTRANCE</span>
+                  </div>
+                  <div class="px-2.5 py-2 rounded-xl bg-obsidian-elevated border border-gold-deep/50 text-center">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-white block">RECEPTION / CASHIER DESK</span>
+                  </div>
+                </div>
+
+                <div class="col-span-4 flex justify-center">
+                  <div class="w-full px-3 py-3 rounded-2xl bg-gradient-to-br from-emerald-deep/45 to-obsidian-elevated border-2 border-emerald-bright shadow-emerald-glow text-center">
+                    <span class="font-bodoni font-extrabold text-xs sm:text-sm text-white block leading-tight">Frozen Dessert</span>
+                    <span class="text-[9px] font-bold uppercase tracking-[0.16em] text-gold-bright block mt-0.5">Counter</span>
+                  </div>
+                </div>
+
+                <!-- WAITING AREA (Guest Lounge) -->
+                <div class="col-span-4">
+                  <div class="w-full p-2.5 rounded-2xl bg-gradient-to-br from-obsidian-elevated via-obsidian-card to-emerald-deep/35 border-2 border-gold-mid/75 text-center">
+                    <div class="flex items-center justify-center gap-1.5 mb-1">
+                      <span class="w-3.5 h-1.5 rounded-full bg-emerald-bright/80"></span>
+                      <span class="w-3.5 h-1.5 rounded-full bg-gold-bright/90"></span>
+                      <span class="w-3.5 h-1.5 rounded-full bg-emerald-bright/80"></span>
+                    </div>
+                    <span class="font-cinzel font-black text-[10px] tracking-[0.14em] text-gold-bright block">WAITING AREA</span>
+                    <span class="text-[9px] font-bold uppercase tracking-widest text-emerald-bright block">Guest Lounge</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Reservation Details Form (2-Day Advance Rule + WhatsApp Number Only) -->
+          <div class="lg:col-span-5 obsidian-glass rounded-3xl border border-gold-deep/45 p-6 sm:p-7 space-y-5">
+            <div>
+              <h3 class="font-cinzel font-black text-xl text-gold-foil tracking-wider">RESERVATION DETAILS</h3>
+              <p class="text-xs text-ivory/75 mt-1">All booking confirmations are sent directly via WhatsApp with your 5% website discount.</p>
+            </div>
+
+            <!-- 2-Day Advance Policy Banner -->
+            <div class="p-3.5 rounded-2xl bg-gold-mid/15 border border-gold-mid/55 text-xs text-gold-bright">
+              <strong class="uppercase tracking-wider block mb-0.5">⏰ 2-Day Advance Booking Policy</strong>
+              Earliest allowed dining date: <strong id="earliest-date-label" class="text-white underline">Loading...</strong>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1.5">Selected Table</label>
+                <div id="selected-table-display" class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-4 py-3 text-xs font-bold text-ivory/60">
+                  No table selected yet — tap a table on the floor plan
+                </div>
+              </div>
+
+              <div>
+                <label for="res-name" class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1.5">Guest Name *</label>
+                <input id="res-name" type="text" placeholder="Enter your full name" oninput="updateStickyBar()" class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-4 py-3 text-xs font-semibold text-white placeholder-ivory/40 focus:outline-none focus:border-emerald-bright">
+              </div>
+
+              <div>
+                <label for="res-whatsapp" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-bright mb-1.5">WhatsApp Number (Only) *</label>
+                <input id="res-whatsapp" type="tel" placeholder="e.g. 9876543210 (10+ digits)" oninput="updateStickyBar()" class="w-full rounded-xl bg-obsidian border border-emerald-bright/55 px-4 py-3 text-xs font-semibold text-white placeholder-ivory/40 focus:outline-none focus:border-gold-bright">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="res-date" class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1.5">Dining Date (Min +2 Days) *</label>
+                  <input id="res-date" type="date" onchange="updateStickyBar()" class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-3 text-xs font-semibold text-white focus:outline-none focus:border-emerald-bright">
+                </div>
+                <div>
+                  <label for="res-time" class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1.5">Time Slot *</label>
+                  <select id="res-time" onchange="updateStickyBar()" class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-3 text-xs font-semibold text-white focus:outline-none focus:border-emerald-bright"></select>
+                </div>
+              </div>
+
+              <div>
+                <label for="res-guests" class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1.5">Party Size (Auto-capped to Table)</label>
+                <input id="res-guests" type="number" min="1" max="6" value="2" oninput="clampPartySize()" class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-emerald-bright">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-obsidian-card border-t border-gold-deep/30 py-10 px-4 text-center pb-28">
+    <span class="font-cinzel font-black tracking-[0.22em] text-lg text-gold-foil block">HAFRUS RESTAURANT</span>
+    <span class="font-tamil text-xs font-bold text-white block mt-1">ஹாஃப்ருஸ் உணவகம் • Cumbum, Tamil Nadu</span>
+    <p id="footer-timings-display" class="text-xs font-semibold text-emerald-bright mt-2">Open Daily: 12:00 PM – 10:30 PM</p>
+    <p class="text-[11px] text-ivory/60 mt-2">© 2026 Hafrus Restaurant. All rights reserved.</p>
+    <div class="mt-4">
+      <button onclick="openPinModal()" type="button" class="text-[10px] font-bold uppercase tracking-[0.18em] text-ivory/40 hover:text-gold-bright transition-colors">
+        🔒 Owner Login
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY BOTTOM UNIFIED DINE-IN BOOKING BAR ==================== -->
+  <div class="fixed bottom-0 inset-x-0 z-40 obsidian-glass border-t border-gold-mid/50 px-4 py-3 shadow-[0_-10px_35px_rgba(0,0,0,0.75)]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 text-[11px] font-bold">
+        <button type="button" onclick="switchHubTab('menu'); document.getElementById('booking-hub').scrollIntoView({behavior:'smooth'});" id="bar-step-food" class="px-3 py-1.5 rounded-xl bg-obsidian border border-gold-deep/45 text-ivory/75">☐ Food: 0 items (₹0)</button>
+        <button type="button" onclick="switchHubTab('table'); document.getElementById('booking-hub').scrollIntoView({behavior:'smooth'});" id="bar-step-table" class="px-3 py-1.5 rounded-xl bg-obsidian border border-gold-deep/45 text-ivory/75">☐ Table: Not Selected</button>
+      </div>
+      <button type="button" onclick="confirmAndSendWhatsApp()" class="btn-gold-foil w-full md:w-auto px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-[0.16em]">
+        Confirm &amp; Send to WhatsApp (5% Off) →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: OWNER WHATSAPP, TIMINGS, OFFER & SOCIAL LINKS ==================== -->
+  <div id="owner-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl obsidian-glass border-2 border-gold-mid/65 p-6">
+      <button onclick="closeOwnerModal()" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian border border-gold-deep/50 text-gold-bright font-bold hover:bg-gold-mid hover:text-obsidian">×</button>
+      <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-bright">Owner Settings</span>
+      <h3 class="font-cinzel font-black text-xl text-gold-foil mb-4">TIMINGS, WHATSAPP, OFFER &amp; LINKS</h3>
+      <form id="owner-form" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-emerald-bright mb-1">Owner WhatsApp (with 91)</label>
+            <input id="ow-wa" type="text" required class="w-full rounded-xl bg-obsidian border border-emerald-bright/55 px-3.5 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Owner Login PIN</label>
+            <input id="ow-pin" type="text" required minlength="4" maxlength="8" class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white">
+          </div>
+        </div>
+
+        <!-- Restaurant Timings Block -->
+        <div class="p-3.5 rounded-2xl bg-obsidian border border-emerald-bright/40 space-y-2.5">
+          <span class="block text-[10px] font-bold uppercase tracking-widest text-emerald-bright">Restaurant Timings &amp; Booking Slots</span>
+          <div>
+            <label class="block text-[10px] font-semibold text-ivory/80 mb-1">Display Opening Hours (Hero, Map &amp; Footer)</label>
+            <input id="ow-timings" type="text" required placeholder="e.g. Open Daily: 12:00 PM – 10:30 PM" class="w-full rounded-xl bg-obsidian-elevated border border-gold-deep/40 px-3 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-ivory/80 mb-1">Reservation Time Slots (comma separated)</label>
+            <textarea id="ow-slots" rows="2" required placeholder="12:30 PM (Lunch), 01:30 PM (Lunch), 07:00 PM (Dinner)" class="w-full rounded-xl bg-obsidian-elevated border border-gold-deep/40 px-3 py-2 text-xs text-white"></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Offer Badge</label>
+            <input id="ow-badge" type="text" required class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Promo Highlight</label>
+            <input id="ow-promo" type="text" required class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Offer Headline</label>
+          <input id="ow-title" type="text" required class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Offer Description</label>
+          <textarea id="ow-desc" rows="2" required class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white"></textarea>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-obsidian border border-gold-deep/35 space-y-2.5">
+          <span class="block text-[10px] font-bold uppercase tracking-widest text-gold-bright">Social &amp; Maps URLs</span>
+          <input id="ow-ig" type="url" required placeholder="Instagram URL" class="w-full rounded-xl bg-obsidian-elevated border border-gold-deep/35 px-3 py-2 text-xs text-white">
+          <input id="ow-wach" type="url" required placeholder="WhatsApp Channel URL" class="w-full rounded-xl bg-obsidian-elevated border border-gold-deep/35 px-3 py-2 text-xs text-white">
+          <input id="ow-maps" type="url" required placeholder="Google Maps URL" class="w-full rounded-xl bg-obsidian-elevated border border-gold-deep/35 px-3 py-2 text-xs text-white">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeOwnerModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-gold-deep/40 text-xs font-bold text-ivory">Cancel</button>
+          <button type="submit" class="btn-gold-foil px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: OWNER PIN LOGIN ==================== -->
+  <div id="owner-pin-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-sm rounded-3xl obsidian-glass border-2 border-gold-mid/65 p-6 text-center">
+      <button onclick="closePinModal()" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-obsidian border border-gold-deep/50 text-gold-bright font-bold hover:bg-gold-mid hover:text-obsidian">×</button>
+      <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-bright">Private Management</span>
+      <h3 class="font-cinzel font-black text-xl text-gold-foil mt-1 mb-2">OWNER MODE LOGIN</h3>
+      <p class="text-xs text-ivory/75 mb-4">Enter your Owner PIN to edit the menu, timings, offers, and export an updated live site.</p>
+      <form id="owner-pin-form" class="space-y-3">
+        <input id="owner-pin-input" type="password" placeholder="Enter Owner PIN" required class="w-full text-center tracking-[0.35em] font-bold rounded-xl bg-obsidian border border-gold-deep/55 px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-bright">
+        <button type="submit" class="btn-gold-foil w-full py-3 rounded-xl text-xs font-bold uppercase tracking-[0.16em]">Unlock Owner Mode</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: FULL MENU EDITOR ==================== -->
+  <div id="menu-editor-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl obsidian-glass border-2 border-gold-mid/65 p-5 sm:p-6">
+      <button onclick="closeMenuEditorModal()" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian border border-gold-deep/50 text-gold-bright font-bold hover:bg-gold-mid hover:text-obsidian">×</button>
+      <div class="mb-4">
+        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-bright">Owner Menu Manager</span>
+        <h3 class="font-cinzel font-black text-xl text-gold-foil">EDIT MENU &amp; AVAILABILITY</h3>
+        <p class="text-xs text-ivory/75 mt-0.5">Toggle items Available/Unavailable, edit prices, or add new dishes. Click <strong>Download Live Site</strong> in the navbar when ready to push updates to GitHub.</p>
+      </div>
+
+      <!-- Add New Dish Form -->
+      <form id="add-dish-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 rounded-2xl bg-obsidian border border-emerald-bright/40 mb-4">
+        <input id="new-dish-name" type="text" required placeholder="New Dish Name" class="sm:col-span-4 rounded-xl bg-obsidian-elevated border border-gold-deep/40 px-3 py-2 text-xs text-white">
+        <select id="new-dish-cat" class="sm:col-span-3 rounded-xl bg-obsidian-elevated border border-gold-deep/40 px-3 py-2 text-xs text-white">
+          <option value="Soups &amp; Starters">Soups &amp; Starters</option>
+          <option value="Grill &amp; Tandoor">Grill &amp; Tandoor</option>
+          <option value="Gravies">Gravies</option>
+          <option value="Parotta &amp; Naan">Parotta &amp; Naan</option>
+          <option value="Biriyani, Rice &amp; Noodles">Biriyani, Rice &amp; Noodles</option>
+          <option value="Desserts">Desserts</option>
+          <option value="Beverages">Beverages</option>
+        </select>
+        <input id="new-dish-price" type="number" required min="1" placeholder="Price ₹" class="sm:col-span-2 rounded-xl bg-obsidian-elevated border border-gold-deep/40 px-3 py-2 text-xs text-white">
+        <button type="submit" class="sm:col-span-3 btn-gold-foil rounded-xl py-2 text-xs font-bold uppercase tracking-wider">+ Add Dish</button>
+      </form>
+
+      <!-- Search Filter Inside Editor -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-3">
+        <input id="menu-editor-search" type="text" oninput="renderMenuEditorList()" placeholder="Filter dishes to edit..." class="w-full sm:w-72 rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white">
+        <button type="button" onclick="resetMenuToDefault()" class="text-[11px] font-bold uppercase tracking-wider text-ivory/60 hover:text-gold-bright">Reset Default Menu</button>
+      </div>
+
+      <!-- Editable Dish Rows -->
+      <div id="menu-editor-list" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 right-5 z-[110] max-w-sm px-5 py-3.5 rounded-2xl bg-obsidian-card border-2 border-emerald-bright text-xs font-bold text-white shadow-emerald-glow hidden"></div>
+
+  <!-- ==================== MODAL 1: EDIT 5 SIGNATURES ==================== -->
+  <div id="sig-editor-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl obsidian-glass border-2 border-gold-mid/65 p-6">
+      <button onclick="closeSigEditorModal()" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian border border-gold-deep/50 text-gold-bright font-bold hover:bg-gold-mid hover:text-obsidian">×</button>
+      <h3 class="font-cinzel font-black text-xl text-gold-foil mb-4">EDIT 5 SIGNATURE DISHES</h3>
+      <div class="flex flex-wrap gap-2 mb-4" id="sig-slot-tabs"></div>
+      <form id="sig-editor-form" class="space-y-3.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Micro Label</label>
+          <input id="ed-sig-label" type="text" required class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white">
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Dish Name</label>
+            <input id="ed-sig-name" type="text" required class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Price (₹)</label>
+            <input id="ed-sig-price" type="number" required class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Description</label>
+          <textarea id="ed-sig-desc" rows="2" required class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white"></textarea>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-gold-bright mb-1">Image URL (or Upload Photo Below)</label>
+          <input id="ed-sig-img" type="text" class="w-full rounded-xl bg-obsidian border border-gold-deep/45 px-3.5 py-2 text-xs text-white mb-2">
+          <input id="ed-sig-file" type="file" accept="image/*" class="text-xs text-ivory/80">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSigEditorModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-gold-deep/40 text-xs font-bold text-ivory">Cancel</button>
+          <button type="submit" class="btn-gold-foil px-5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider">Save Dish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: REQUEST UNAVAILABLE / CUSTOM DISH ==================== -->
+  <div id="custom-dish-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl obsidian-glass border-2 border-gold-mid/65 p-6">
+      <button onclick="closeCustomDishModal()" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian border border-gold-deep/50 text-gold-bright font-bold hover:bg-gold-mid hover:text-obsidian">×</button>
+      <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-bright">Advance Kitchen Request</span>
+      <h3 class="font-cinzel font-black text-xl text-gold-foil mb-4">SPECIALTY &amp; CUSTOM DISHES</h3>
+
+      <p class="text-xs text-ivory/80 mb-3">Mutton, seafood, half portions &amp; specialty beverages require advance kitchen confirmation. Tap any item below to request it with your reservation:</p>
+      <div id="unavailable-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6"></div>
+
+      <div class="pt-4 border-t border-gold-deep/35">
+        <h4 class="font-cinzel font-bold text-sm text-gold-bright mb-2">Or Write a Custom Chef Request</h4>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="custom-dish-input" type="text" placeholder="e.g. Less spicy Mutton Chukka or Birthday Cake..." class="flex-1 rounded-xl bg-obsidian border border-gold-deep/45 px-4 py-2.5 text-xs text-white">
+          <button onclick="addFreeformCustomRequest()" type="button" class="btn-gold-foil px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">Add Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: CONFIRMATION PASS ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-3xl obsidian-glass border-2 border-emerald-bright p-6 sm:p-7 text-center shadow-emerald-glow">
+      <button onclick="closeConfirmModal()" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian border border-gold-deep/50 text-gold-bright font-bold hover:bg-gold-mid hover:text-obsidian">×</button>
+      <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-deep/60 border border-emerald-bright text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-bright mb-2">
+        Pre-Order &amp; Table Request Ready (5% Off Applied)
+      </span>
+      <h3 class="font-cinzel font-black text-2xl text-gold-foil">HAFRUS DINE-IN PASS</h3>
+      <p id="pass-id" class="text-xs font-bold text-ivory/80 mt-1 mb-4"></p>
+      <pre id="pass-summary" class="text-left text-[11px] leading-relaxed font-sans whitespace-pre-wrap bg-obsidian border border-gold-deep/40 rounded-2xl p-4 text-ivory/90 max-h-60 overflow-y-auto mb-5"></pre>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" onclick="reopenBookingWhatsApp()" class="btn-gold-foil flex-1 py-3 rounded-xl text-xs font-bold uppercase tracking-wider">
+          Open WhatsApp Again →
+        </button>
+        <button type="button" onclick="copyBookingSummary()" class="px-5 py-3 rounded-xl bg-obsidian border border-gold-deep/55 text-xs font-bold uppercase tracking-wider text-gold-bright hover:border-emerald-bright hover:text-white">
+          Copy Summary
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Baked Live Site Data -->
+  <script id="hafrus-baked-data" type="application/json">{"signatures":[{"id":"sig-1","label":"01 / THE STARTER","name":"Cream of Chicken Soup","price":120,"desc":"Velvety slow-simmered chicken broth finished with fresh cream, crushed pepper, and aromatic herbs.","img":"./assets/sig-soup.jpg"},{"id":"sig-2","label":"02 / THE WRAP","name":"Shawarma Chicken Roll","price":100,"desc":"Tender spiced roasted chicken wrapped in soft warm flatbread with crisp onions and signature dip.","img":"./assets/sig-shawarma.jpg"},{"id":"sig-3","label":"03 / THE GRAVY & NAAN","name":"Butter Chicken Masala","price":310,"desc":"Rich, creamy tomato-cashew butter chicken masala crafted to pair with hot, flaky butter naan.","img":"./assets/sig-butter-chicken.jpg"},{"id":"sig-4","label":"04 / THE PAROTTA","name":"Chicken Kari Parotta","price":180,"desc":"Crisp layered parotta crowned with spiced minced chicken keema, herbs, and a golden farm egg.","img":"./assets/sig-parotta.jpg"},{"id":"sig-5","label":"05 / THE CROWN","name":"Chicken Biriyani Jeera Samba","price":225,"desc":"Aromatic Seeraga Samba rice slow-cooked on dum with tender country spices and succulent chicken.","img":"./assets/sig-biriyani.jpg"}],"ownerCfg":{"ownerWa":"919342785177","ownerPin":"2202","heroCaptionIdx":0,"timingsText":"Open Daily: 12:00 PM – 10:30 PM","timeSlots":"12:30 PM (Lunch), 01:30 PM (Lunch), 02:30 PM (Lunch), 07:00 PM (Dinner), 08:00 PM (Dinner), 09:00 PM (Dinner), 09:45 PM (Dinner)","badge":"WEBSITE BOOKING PRIVILEGE","title":"5% OFF DINE-IN PRE-ORDER","promo":"FLAT 5% OFF • APPLIED ON WEBSITE BOOKINGS","desc":"Book your table and pre-order your meal directly through the official Hafrus website to receive a flat 5% discount automatically. Special seasonal offer videos coming soon.","ig":"https://www.instagram.com/hafrus_restaurant","wach":"https://whatsapp.com/channel/0029VbDjRPnKbYMFvK5Wmh30","maps":"https://www.google.com/maps/place/Hafrus+restaurant/@9.7233633,77.2719764,17z/data=!4m8!3m7!1s0x3b0701007e7d006b:0x3453cb8fc3b46617!8m2!3d9.723358!4d77.2745513!9m1!1b1!16s%2Fg%2F11zc4lvhrj?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"}}</script>
+
+  <!-- ==================== SINGLE CLEAN SCRIPT ==================== -->
+  <script>
+    // Read baked live data if published via "Download Live Site"
+    function getBakedData() {
+      try {
+        const el = document.getElementById('hafrus-baked-data');
+        return el && el.textContent.trim() ? JSON.parse(el.textContent) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    const BAKED = getBakedData();
+
+    // Safe localStorage wrappers
+    function storageGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function storageSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    // Safe clipboard copy
+    function copyTextSafe(text, toastMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg || 'Copied to clipboard!')).catch(() => fallbackCopy(text, toastMsg));
+      } else {
+        fallbackCopy(text, toastMsg);
+      }
+    }
+    function fallbackCopy(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(toastMsg || 'Copied to clipboard!');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+
+    // =========================================================================
+    // 1. INTRO OVERLAY & NAME-ANCHORED TRANSITION
+    // =========================================================================
+    let introTimer = null;
+    let introProgressInterval = null;
+    let introDone = false;
+
+    function initIntroCanvas() {
+      const canvas = document.getElementById('intro-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const orbs = Array.from({ length: 24 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 65 + 20,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.35,
+        emerald: Math.random() < 0.35,
+        a: Math.random() * 0.16 + 0.05
+      }));
+
+      function draw() {
+        if (!introDone) {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = '#090806';
+          ctx.fillRect(0, 0, w, h);
+          orbs.forEach(o => {
+            o.x += o.vx; o.y += o.vy;
+            if (o.x < -o.r) o.x = w + o.r;
+            if (o.x > w + o.r) o.x = -o.r;
+            if (o.y < -o.r) o.y = h + o.r;
+            if (o.y > h + o.r) o.y = -o.r;
+            const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+            g.addColorStop(0, o.emerald ? `rgba(16,185,129,${o.a})` : `rgba(245,200,76,${o.a})`);
+            g.addColorStop(1, 'rgba(9,8,6,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function startIntroSequence(durationMs) {
+      introDone = false;
+      const overlay = document.getElementById('intro-overlay');
+      const bar = document.getElementById('intro-progress-bar');
+      const brand = document.getElementById('intro-brand-block');
+      const flare = document.getElementById('intro-flare');
+
+      overlay.style.display = 'flex';
+      overlay.style.pointerEvents = 'auto';
+      overlay.style.opacity = '1';
+      brand.style.transform = 'translateY(0) scale(1)';
+      brand.style.opacity = '1';
+      flare.classList.add('hidden');
+      flare.classList.remove('animate-flare');
+      bar.style.width = '0%';
+
+      clearTimeout(introTimer);
+      clearInterval(introProgressInterval);
+
+      const start = Date.now();
+      introProgressInterval = setInterval(() => {
+        const pct = Math.min(((Date.now() - start) / durationMs) * 100, 100);
+        bar.style.width = pct + '%';
+      }, 40);
+
+      introTimer = setTimeout(() => finishIntro(), durationMs);
+    }
+
+    function initIntroVideoOrFallback() {
+      const vid = document.getElementById('intro-video');
+      const canvas = document.getElementById('intro-canvas');
+      if (!vid || !vid.getAttribute('src')) {
+        startIntroSequence(3200);
+        return;
+      }
+
+      let started = false;
+      function launchWithVideo() {
+        if (started) return;
+        started = true;
+        if (canvas) canvas.classList.add('hidden');
+        vid.classList.remove('hidden');
+        const durMs = vid.duration && isFinite(vid.duration)
+          ? Math.min(Math.max(vid.duration * 1000, 3200), 15000)
+          : 6000;
+        vid.onended = () => finishIntro();
+        vid.play().catch(() => {
+          // If autoplay blocked, keep canvas visible and run fallback duration
+          if (canvas) canvas.classList.remove('hidden');
+          vid.classList.add('hidden');
+        });
+        startIntroSequence(durMs);
+      }
+
+      vid.onerror = () => {
+        if (started) return;
+        started = true;
+        vid.classList.add('hidden');
+        if (canvas) canvas.classList.remove('hidden');
+        startIntroSequence(3200);
+      };
+
+      if (vid.readyState >= 1) {
+        launchWithVideo();
+      } else {
+        vid.addEventListener('loadedmetadata', launchWithVideo, { once: true });
+        // Safety fallback if video takes too long over slow network
+        setTimeout(() => {
+          if (!started) {
+            started = true;
+            startIntroSequence(4500);
+          }
+        }, 2000);
+      }
+    }
+
+    function finishIntro() {
+      if (introDone) return;
+      introDone = true;
+      clearTimeout(introTimer);
+      clearInterval(introProgressInterval);
+
+      const overlay = document.getElementById('intro-overlay');
+      const brand = document.getElementById('intro-brand-block');
+      const flare = document.getElementById('intro-flare');
+      const vid = document.getElementById('intro-video');
+
+      document.getElementById('intro-progress-bar').style.width = '100%';
+      brand.style.transform = 'translateY(-28vh) scale(1.06)';
+      flare.classList.remove('hidden');
+      flare.classList.add('animate-flare');
+
+      setTimeout(() => {
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+      }, 360);
+
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        if (vid && !vid.paused) vid.pause();
+      }, 1050);
+    }
+
+    function replayIntro() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const vid = document.getElementById('intro-video');
+      const canvas = document.getElementById('intro-canvas');
+      if (vid && vid.getAttribute('src')) {
+        if (canvas) canvas.classList.add('hidden');
+        vid.classList.remove('hidden');
+        vid.currentTime = 0;
+        vid.onended = () => finishIntro();
+        vid.play().catch(() => {});
+        const durMs = vid.duration && isFinite(vid.duration)
+          ? Math.min(Math.max(vid.duration * 1000, 3200), 15000)
+          : 6000;
+        startIntroSequence(durMs);
+      } else {
+        startIntroSequence(3200);
+      }
+    }
+
+    document.getElementById('skip-intro-btn').addEventListener('click', finishIntro);
+    document.getElementById('intro-video-input').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const vid = document.getElementById('intro-video');
+      const canvas = document.getElementById('intro-canvas');
+      vid.src = url;
+      vid.classList.remove('hidden');
+      if (canvas) canvas.classList.add('hidden');
+      document.getElementById('intro-status-text').textContent = 'Playing Custom Intro Video...';
+      vid.onended = () => finishIntro();
+      vid.onloadedmetadata = () => {
+        vid.play().catch(() => {});
+        startIntroSequence(Math.min(Math.max((vid.duration || 6) * 1000, 3200), 15000));
+      };
+    });
+
+    // =========================================================================
+    // 2. HERO CANVAS & 5-OPTION TOP CAPTION SWITCHER
+    // =========================================================================
+    const HERO_CAPTIONS = [
+      'GOOD FOOD • GREAT AMBIENCE • UNFORGETTABLE MOMENTS',
+      'ROYAL CUMBUM DUM BIRIYANI • CRAFTED IN 24K TRADITION',
+      'CUMBUM’S FINEST FAMILY DINING & CHARCOAL GRILL',
+      'HEIRLOOM SEERAGA SAMBA • TIMELESS TAMIL HOSPITALITY',
+      'PRE-ORDER YOUR FEAST • RESERVE YOUR TABLE (5% OFF)'
+    ];
+
+    function setHeroCaption(idx) {
+      ownerCfg.heroCaptionIdx = idx;
+      storageSet('hafrus_owner_v4', ownerCfg);
+      document.getElementById('hero-caption-text').textContent = HERO_CAPTIONS[idx] || HERO_CAPTIONS[0];
+      document.querySelectorAll('.cap-btn').forEach(btn => {
+        const active = Number(btn.dataset.cap) === idx;
+        btn.className = active
+          ? 'cap-btn px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider bg-emerald-bright text-obsidian transition-all'
+          : 'cap-btn px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider text-ivory/80 hover:text-gold-bright transition-all';
+      });
+    }
+
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || window.innerWidth;
+        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const pts = Array.from({ length: 55 }, () => ({
+        ang: Math.random() * Math.PI * 2,
+        rad: Math.random() * 340 + 90,
+        spd: (Math.random() * 0.003 + 0.001) * (Math.random() < 0.5 ? 1 : -1),
+        r: Math.random() * 2.2 + 0.8,
+        em: Math.random() < 0.35
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2;
+        ctx.strokeStyle = 'rgba(245,200,76,0.09)';
+        ctx.lineWidth = 1;
+        [150, 250, 350].forEach(r => {
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, r, r * 0.48, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        pts.forEach(p => {
+          p.ang += p.spd;
+          const x = cx + Math.cos(p.ang) * p.rad;
+          const y = cy + Math.sin(p.ang) * (p.rad * 0.48);
+          ctx.beginPath();
+          ctx.arc(x, y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.em ? 'rgba(16,185,129,0.75)' : 'rgba(255,231,147,0.78)';
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 3. BRIGHT SUNLIT NATURE 5 SIGNATURE DISHES SHOWCASE (STARTER -> MAIN)
+    // =========================================================================
+    const DEFAULT_SIGNATURES = [
+      { id: 'sig-1', label: '01 / THE STARTER', name: 'Cream of Chicken Soup', price: 120, desc: 'Velvety slow-simmered chicken broth finished with fresh cream, crushed pepper, and aromatic herbs.', img: './assets/sig-soup.jpg' },
+      { id: 'sig-2', label: '02 / THE WRAP', name: 'Shawarma Chicken Roll', price: 100, desc: 'Tender spiced roasted chicken wrapped in soft warm flatbread with crisp onions and signature dip.', img: './assets/sig-shawarma.jpg' },
+      { id: 'sig-3', label: '03 / THE GRAVY & NAAN', name: 'Butter Chicken Masala', price: 310, desc: 'Rich, creamy tomato-cashew butter chicken masala crafted to pair with hot, flaky butter naan.', img: './assets/sig-butter-chicken.jpg' },
+      { id: 'sig-4', label: '04 / THE PAROTTA', name: 'Chicken Kari Parotta', price: 180, desc: 'Crisp layered parotta crowned with spiced minced chicken keema, herbs, and a golden farm egg.', img: './assets/sig-parotta.jpg' },
+      { id: 'sig-5', label: '05 / THE CROWN', name: 'Chicken Biriyani Jeera Samba', price: 225, desc: 'Aromatic Seeraga Samba rice slow-cooked on dum with tender country spices and succulent chicken.', img: './assets/sig-biriyani.jpg' }
+    ];
+
+    const SIG_MOODS = [
+      { bg: 'linear-gradient(180deg, #FFFDF5 0%, #F9ECCB 42%, #D9F3E4 78%, #BFE8D1 100%)', sun: [255, 226, 138], hill1: 'rgba(134, 189, 155, 0.36)', hill2: 'rgba(72, 148, 112, 0.28)', leaf: 'rgba(22, 110, 76, 0.26)', pollen: [212, 160, 32] },
+      { bg: 'linear-gradient(180deg, #FFFBF0 0%, #FCE7B8 44%, #E6F4DF 78%, #CBEAD3 100%)', sun: [255, 212, 115], hill1: 'rgba(155, 194, 142, 0.34)', hill2: 'rgba(92, 152, 102, 0.26)', leaf: 'rgba(34, 115, 72, 0.24)', pollen: [217, 142, 30] },
+      { bg: 'linear-gradient(180deg, #F5FDF8 0%, #DDF5E5 44%, #C2EBD4 78%, #A9DFC3 100%)', sun: [255, 238, 168], hill1: 'rgba(92, 178, 138, 0.34)', hill2: 'rgba(38, 134, 98, 0.28)', leaf: 'rgba(6, 95, 70, 0.28)', pollen: [16, 155, 108] },
+      { bg: 'linear-gradient(180deg, #FFFDF2 0%, #FBE8BC 44%, #DCF2D8 78%, #C3E6C6 100%)', sun: [255, 218, 124], hill1: 'rgba(145, 188, 136, 0.34)', hill2: 'rgba(84, 146, 98, 0.26)', leaf: 'rgba(26, 108, 72, 0.25)', pollen: [204, 148, 28] },
+      { bg: 'linear-gradient(180deg, #F4FCF9 0%, #D2F1E6 44%, #EBF7D8 78%, #CBEBD0 100%)', sun: [255, 235, 160], hill1: 'rgba(104, 182, 152, 0.34)', hill2: 'rgba(42, 140, 112, 0.26)', leaf: 'rgba(12, 105, 82, 0.26)', pollen: [18, 160, 115] }
+    ];
+
+    let signatures = storageGet('hafrus_signatures_v4', BAKED.signatures || DEFAULT_SIGNATURES);
+    let activeSigIdx = 0;
+    let sigScrollProgress = 0;
+    let lastSigScroll = 0;
+    let sigScrollBoost = 0;
+    let editingSigIdx = 0;
+
+    function renderSigRail() {
+      const rail = document.getElementById('sig-rail');
+      rail.innerHTML = signatures.map((s, i) => `
+        <button type="button" onclick="scrollToSignature(${i})" title="${s.name}" class="w-3 h-3 rounded-full transition-all ${i === activeSigIdx ? 'bg-[#047857] ring-2 ring-[#D4AF37] scale-125 shadow-sm' : 'bg-[#065F46]/25 hover:bg-[#D4AF37]'}"></button>
+      `).join('');
+    }
+
+    function scrollToSignature(idx) {
+      const sec = document.getElementById('signatures');
+      const scrollable = sec.offsetHeight - window.innerHeight;
+      const targetTop = sec.offsetTop + (idx / 5) * scrollable + 20;
+      window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    }
+
+    function updateSignatureUI(idx, localProg) {
+      const dish = signatures[idx] || signatures[0];
+      const frame = document.getElementById('sig-frame');
+      const liftY = Math.sin(localProg * Math.PI) * -14;
+      const scale = 0.96 + Math.sin(localProg * Math.PI) * 0.08;
+      frame.style.transform = `translateY(${liftY}px) scale(${scale})`;
+
+      if (idx !== activeSigIdx || !document.getElementById('sig-name-l').dataset.init) {
+        activeSigIdx = idx;
+        document.getElementById('sig-name-l').dataset.init = '1';
+        document.getElementById('sig-img').src = dish.img;
+        document.getElementById('sig-counter').textContent = '0' + (idx + 1);
+        document.getElementById('sig-mood-bg').style.background = SIG_MOODS[idx].bg;
+
+        const isLeft = idx % 2 === 0;
+        const leftBox = document.getElementById('sig-copy-left');
+        const rightBox = document.getElementById('sig-copy-right');
+
+        document.getElementById('sig-label-l').textContent = dish.label;
+        document.getElementById('sig-name-l').textContent = dish.name;
+        document.getElementById('sig-desc-l').textContent = dish.desc;
+        document.getElementById('sig-price-l').textContent = '₹' + dish.price;
+
+        document.getElementById('sig-label-r').textContent = dish.label;
+        document.getElementById('sig-name-r').textContent = dish.name;
+        document.getElementById('sig-desc-r').textContent = dish.desc;
+        document.getElementById('sig-price-r').textContent = '₹' + dish.price;
+
+        if (isLeft) {
+          leftBox.classList.remove('lg:opacity-0', 'lg:pointer-events-none');
+          rightBox.classList.add('opacity-0', 'pointer-events-none');
+        } else {
+          leftBox.classList.add('lg:opacity-0', 'lg:pointer-events-none');
+          rightBox.classList.remove('opacity-0', 'pointer-events-none');
+        }
+        renderSigRail();
+      }
+    }
+
+    function handleSignatureScroll() {
+      const sec = document.getElementById('signatures');
+      if (!sec) return;
+      const rect = sec.getBoundingClientRect();
+      const scrollable = Math.max(sec.offsetHeight - window.innerHeight, 1);
+      const raw = Math.min(Math.max(-rect.top / scrollable, 0), 0.999);
+      sigScrollBoost = Math.min(Math.abs(raw - lastSigScroll) * 45, 3.5);
+      lastSigScroll = raw;
+      sigScrollProgress = raw;
+      const idx = Math.min(Math.floor(raw * 5), 4);
+      const local = (raw * 5) - idx;
+      updateSignatureUI(idx, local);
+    }
+
+    function initSigCanvas() {
+      const canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || window.innerWidth;
+        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const bokeh = Array.from({ length: 14 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: Math.random() * 55 + 24,
+        vx: (Math.random() - 0.5) * 0.25, vy: -(Math.random() * 0.2 + 0.08),
+        a: Math.random() * 0.22 + 0.12
+      }));
+      const petals = Array.from({ length: 22 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        rx: Math.random() * 5 + 3.5, ry: Math.random() * 2.5 + 1.5,
+        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.025,
+        vy: -(Math.random() * 0.45 + 0.18), vx: Math.random() * 0.35 - 0.1
+      }));
+      const pollen = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.4 + 0.9,
+        vy: -(Math.random() * 0.6 + 0.22), vx: (Math.random() - 0.5) * 0.3,
+        a: Math.random() * 0.55 + 0.25
+      }));
+
+      function drawTropicalLeaf(cx, cy, len, width, angle, color) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(len * 0.45, -width, len, 0);
+        ctx.quadraticCurveTo(len * 0.45, width, 0, 0);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 253, 245, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(len * 0.92, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      let t = 0;
+      function draw() {
+        t += 0.012;
+        sigScrollBoost *= 0.93;
+        ctx.clearRect(0, 0, w, h);
+        const mood = SIG_MOODS[activeSigIdx] || SIG_MOODS[0];
+        const [sr, sg, sb] = mood.sun;
+        const [pr, pg, pb] = mood.pollen;
+
+        const sunX = w * 0.72 + Math.sin(t * 0.3) * 18;
+        const sunY = h * 0.16;
+        const sunGlow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, Math.max(w, h) * 0.55);
+        sunGlow.addColorStop(0, `rgba(255, 254, 244, 0.95)`);
+        sunGlow.addColorStop(0.22, `rgba(${sr}, ${sg}, ${sb}, 0.48)`);
+        sunGlow.addColorStop(1, `rgba(${sr}, ${sg}, ${sb}, 0)`);
+        ctx.fillStyle = sunGlow;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        for (let r = 0; r < 5; r++) {
+          const rayAngle = 0.58 + r * 0.16 + Math.sin(t * 0.35 + r) * 0.03;
+          const beamW = 75 + r * 22;
+          ctx.save();
+          ctx.translate(sunX, sunY);
+          ctx.rotate(rayAngle);
+          const rayGrad = ctx.createLinearGradient(0, 0, 0, h * 1.3);
+          rayGrad.addColorStop(0, `rgba(255, 250, 224, ${0.22 - r * 0.025})`);
+          rayGrad.addColorStop(0.65, `rgba(${sr}, ${sg}, ${sb}, 0.07)`);
+          rayGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = rayGrad;
+          ctx.beginPath();
+          ctx.moveTo(-beamW * 0.25, 0);
+          ctx.lineTo(beamW * 0.25, 0);
+          ctx.lineTo(beamW * 1.4, h * 1.3);
+          ctx.lineTo(-beamW * 1.4, h * 1.3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+
+        const px = sigScrollProgress * 160;
+        ctx.fillStyle = mood.hill1;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 28) {
+          const y = h * 0.66 + Math.sin((x + px * 0.6) * 0.0042) * 38 + Math.cos((x + px * 0.3) * 0.008) * 18;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = mood.hill2;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 28) {
+          const y = h * 0.76 + Math.sin((x - px * 0.9) * 0.0055 + 1.4) * 28 + Math.cos((x + px * 0.4) * 0.009) * 12;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let i = 0; i < 6; i++) {
+          const ry = h * (0.81 + i * 0.032);
+          const rx = w * 0.5 + Math.sin(t * 1.1 + i * 1.7) * 90;
+          const rw = 120 + i * 35 + Math.sin(t * 1.8 + i) * 22;
+          const ripGrad = ctx.createLinearGradient(rx - rw, ry, rx + rw, ry);
+          ripGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          ripGrad.addColorStop(0.5, 'rgba(255, 253, 240, 0.52)');
+          ripGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = ripGrad;
+          ctx.fillRect(rx - rw, ry, rw * 2, 2.2);
+        }
+
+        const breeze = Math.sin(t * 1.15) * 0.065;
+        drawTropicalLeaf(-20, h * 0.88, Math.min(w * 0.24, 240), 46, -0.85 + breeze, mood.leaf);
+        drawTropicalLeaf(-15, h * 0.72, Math.min(w * 0.2, 200), 34, -0.38 + breeze * 1.2, mood.leaf);
+        drawTropicalLeaf(-10, h * 0.25, Math.min(w * 0.16, 165), 26, 0.35 - breeze * 0.9, mood.leaf);
+        drawTropicalLeaf(w + 20, h * 0.86, Math.min(w * 0.24, 240), 46, Math.PI + 0.82 - breeze, mood.leaf);
+        drawTropicalLeaf(w + 15, h * 0.68, Math.min(w * 0.19, 190), 32, Math.PI + 0.34 - breeze * 1.1, mood.leaf);
+
+        bokeh.forEach(b => {
+          b.x += b.vx;
+          b.y += b.vy * (1 + sigScrollBoost);
+          if (b.y < -b.r) { b.y = h + b.r; b.x = Math.random() * w; }
+          const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+          g.addColorStop(0, `rgba(255, 253, 242, ${b.a})`);
+          g.addColorStop(1, 'rgba(255, 253, 242, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        petals.forEach(pt => {
+          pt.y += pt.vy * (1 + sigScrollBoost);
+          pt.x += pt.vx + Math.sin(t * 1.4 + pt.rot) * 0.35;
+          pt.rot += pt.vrot;
+          if (pt.y < -16) { pt.y = h + 16; pt.x = Math.random() * w; }
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(pt.rot);
+          ctx.fillStyle = 'rgba(255, 252, 240, 0.78)';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, pt.rx, pt.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        pollen.forEach(p => {
+          p.y += p.vy * (1 + sigScrollBoost);
+          p.x += p.vx + Math.sin(p.y * 0.018) * 0.25;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${pr}, ${pg}, ${pb}, ${p.a})`;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    document.getElementById('sig-nature-video-input').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const vid = document.getElementById('sig-nature-video');
+      vid.src = URL.createObjectURL(file);
+      vid.classList.remove('hidden');
+      document.getElementById('sig-video-mist').classList.remove('hidden');
+      document.getElementById('sig-nature-reset-btn').classList.remove('hidden');
+      vid.play().catch(() => {});
+      showToast('Bright Nature BG Video loaded behind Signatures!');
+    });
+
+    function resetNatureBgVideo() {
+      const vid = document.getElementById('sig-nature-video');
+      vid.pause();
+      vid.classList.add('hidden');
+      document.getElementById('sig-video-mist').classList.add('hidden');
+      document.getElementById('sig-nature-reset-btn').classList.add('hidden');
+      showToast('Switched back to Sunlit Nature Motion Art!');
+    }
+
+    function addActiveSignatureToOrder() {
+      const dish = signatures[activeSigIdx];
+      addToCart(dish.name, dish.price);
+      showToast(`Added "${dish.name}" to your pre-order!`);
+    }
+
+    // Signature Editor Modal
+    function openSigEditorModal() {
+      editingSigIdx = activeSigIdx;
+      renderSigEditorTabs();
+      loadSigEditorFields(editingSigIdx);
+      const m = document.getElementById('sig-editor-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeSigEditorModal() {
+      const m = document.getElementById('sig-editor-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function renderSigEditorTabs() {
+      document.getElementById('sig-slot-tabs').innerHTML = signatures.map((_, i) => `
+        <button type="button" onclick="switchSigSlot(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${i === editingSigIdx ? 'bg-emerald-bright text-obsidian' : 'bg-obsidian border border-gold-deep/40 text-ivory'}">
+          Dish 0${i + 1}
+        </button>
+      `).join('');
+    }
+    function switchSigSlot(i) {
+      editingSigIdx = i;
+      renderSigEditorTabs();
+      loadSigEditorFields(i);
+    }
+    function loadSigEditorFields(i) {
+      const d = signatures[i];
+      document.getElementById('ed-sig-label').value = d.label;
+      document.getElementById('ed-sig-name').value = d.name;
+      document.getElementById('ed-sig-price').value = d.price;
+      document.getElementById('ed-sig-desc').value = d.desc;
+      document.getElementById('ed-sig-img').value = d.img;
+      document.getElementById('ed-sig-file').value = '';
+    }
+    document.getElementById('ed-sig-file').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById('ed-sig-img').value = ev.target.result; };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('sig-editor-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      signatures[editingSigIdx] = {
+        ...signatures[editingSigIdx],
+        label: document.getElementById('ed-sig-label').value.trim(),
+        name: document.getElementById('ed-sig-name').value.trim(),
+        price: Number(document.getElementById('ed-sig-price').value) || 0,
+        desc: document.getElementById('ed-sig-desc').value.trim(),
+        img: document.getElementById('ed-sig-img').value.trim() || DEFAULT_SIGNATURES[editingSigIdx].img
+      };
+      storageSet('hafrus_signatures_v4', signatures);
+      document.getElementById('sig-name-l').dataset.init = '';
+      updateSignatureUI(activeSigIdx, 0.5);
+      closeSigEditorModal();
+      showToast('Signature dish updated!');
+    });
+
+    // =========================================================================
+    // 4. EXCLUSIVE OFFERS SHOWCASE, TIMINGS & OWNER SETTINGS
+    // =========================================================================
+    const DEFAULT_OWNER = {
+      ownerWa: '919342785177',
+      ownerPin: '2202',
+      heroCaptionIdx: 0,
+      timingsText: 'Open Daily: 12:00 PM – 10:30 PM',
+      timeSlots: '12:30 PM (Lunch), 01:30 PM (Lunch), 02:30 PM (Lunch), 07:00 PM (Dinner), 08:00 PM (Dinner), 09:00 PM (Dinner), 09:45 PM (Dinner)',
+      badge: 'WEBSITE BOOKING PRIVILEGE',
+      title: '5% OFF DINE-IN PRE-ORDER',
+      promo: 'FLAT 5% OFF • APPLIED ON WEBSITE BOOKINGS',
+      desc: 'Book your table and pre-order your meal directly through the official Hafrus website to receive a flat 5% discount automatically. Special seasonal offer videos coming soon.',
+      ig: 'https://www.instagram.com/hafrus_restaurant',
+      wach: 'https://whatsapp.com/channel/0029VbDjRPnKbYMFvK5Wmh30',
+      maps: 'https://www.google.com/maps/place/Hafrus+restaurant/@9.7233633,77.2719764,17z/data=!4m8!3m7!1s0x3b0701007e7d006b:0x3453cb8fc3b46617!8m2!3d9.723358!4d77.2745513!9m1!1b1!16s%2Fg%2F11zc4lvhrj?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D'
+    };
+    let ownerCfg = Object.assign({}, DEFAULT_OWNER, BAKED.ownerCfg || {}, storageGet('hafrus_owner_v4', {}));
+
+    function applyOwnerConfig() {
+      document.getElementById('offer-badge-display').textContent = ownerCfg.badge;
+      document.getElementById('offer-title-display').textContent = ownerCfg.title;
+      document.getElementById('offer-promo-display').textContent = ownerCfg.promo;
+      document.getElementById('offer-desc-display').textContent = ownerCfg.desc;
+      document.getElementById('link-instagram').href = ownerCfg.ig;
+      document.getElementById('link-wachannel').href = ownerCfg.wach;
+      document.getElementById('link-maps').href = ownerCfg.maps;
+
+      const tText = ownerCfg.timingsText || DEFAULT_OWNER.timingsText;
+      const hT = document.getElementById('hero-timings-display');
+      const cT = document.getElementById('connect-timings-display');
+      const fT = document.getElementById('footer-timings-display');
+      if (hT) hT.textContent = tText;
+      if (cT) cT.textContent = tText;
+      if (fT) fT.textContent = tText;
+
+      const slots = (ownerCfg.timeSlots || DEFAULT_OWNER.timeSlots)
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+      const timeSelect = document.getElementById('res-time');
+      if (timeSelect && slots.length) {
+        const prev = timeSelect.value;
+        timeSelect.innerHTML = slots.map(s => `<option value="${s.replace(/"/g, '&quot;')}">${s}</option>`).join('');
+        if (slots.includes(prev)) timeSelect.value = prev;
+      }
+
+      const capIdx = Number(ownerCfg.heroCaptionIdx) || 0;
+      document.getElementById('hero-caption-text').textContent = HERO_CAPTIONS[capIdx] || HERO_CAPTIONS[0];
+    }
+
+    function initOfferCanvas() {
+      const canvas = document.getElementById('offer-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h, t = 0;
+      function resize() {
+        w = canvas.width = canvas.offsetWidth || window.innerWidth;
+        h = canvas.height = canvas.offsetHeight || window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      function draw() {
+        t += 0.01;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 30) {
+            const y = h * (0.3 + i * 0.2) + Math.sin(x * 0.003 + t + i) * 40;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = i === 1 ? 'rgba(16,185,129,0.22)' : 'rgba(245,200,76,0.22)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    document.getElementById('offer-video-input').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const vid = document.getElementById('offer-video');
+      const canvas = document.getElementById('offer-canvas');
+      vid.src = URL.createObjectURL(file);
+      vid.classList.remove('hidden');
+      if (canvas) canvas.classList.add('hidden');
+      vid.load();
+      vid.play().catch(() => {});
+      document.getElementById('offer-play-btn').classList.remove('hidden');
+      document.getElementById('offer-mute-btn').classList.remove('hidden');
+      document.getElementById('offer-text-toggle-btn').classList.remove('hidden');
+      showToast('Offer video is now playing in full clarity!');
+    });
+
+    function toggleOfferOverlay() {
+      const bar = document.getElementById('offer-content-bar');
+      const scrim = document.getElementById('offer-scrim');
+      const btn = document.getElementById('offer-text-toggle-btn');
+      const isHidden = bar.classList.contains('opacity-0');
+      if (isHidden) {
+        bar.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        scrim.classList.remove('opacity-0');
+        btn.textContent = 'Hide Text';
+      } else {
+        bar.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        scrim.classList.add('opacity-0');
+        btn.textContent = 'Show Text';
+      }
+    }
+
+    function toggleOfferPlay() {
+      const vid = document.getElementById('offer-video');
+      const btn = document.getElementById('offer-play-btn');
+      if (!vid) return;
+      if (vid.paused) {
+        vid.play().catch(() => {});
+        btn.textContent = 'Pause';
+      } else {
+        vid.pause();
+        btn.textContent = 'Play';
+      }
+    }
+
+    function toggleOfferMute() {
+      const vid = document.getElementById('offer-video');
+      const btn = document.getElementById('offer-mute-btn');
+      if (!vid) return;
+      vid.muted = !vid.muted;
+      btn.textContent = vid.muted ? 'Unmute' : 'Mute';
+    }
+
+    function buildOfferWhatsAppText() {
+      return `Hello HAFRUS Restaurant (ஹாஃப்ருஸ்)! ✨\nI would like to book a table through your website and claim the *5% Website Booking Offer*:\n\n🏷️ *${ownerCfg.title}*\n🎟️ ${ownerCfg.promo}\n\nPlease share availability. Thank you!`;
+    }
+
+    function grabOfferOnWhatsApp() {
+      const cleanNum = (ownerCfg.ownerWa || '919342785177').replace(/\D/g, '');
+      const text = encodeURIComponent(buildOfferWhatsAppText());
+      window.open(`https://wa.me/${cleanNum}?text=${text}`, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp with your 5% offer inquiry!');
+    }
+
+    // Owner Settings Modal
+    function openOwnerModal() {
+      document.getElementById('ow-wa').value = ownerCfg.ownerWa;
+      document.getElementById('ow-pin').value = ownerCfg.ownerPin || '2202';
+      document.getElementById('ow-timings').value = ownerCfg.timingsText || DEFAULT_OWNER.timingsText;
+      document.getElementById('ow-slots').value = ownerCfg.timeSlots || DEFAULT_OWNER.timeSlots;
+      document.getElementById('ow-badge').value = ownerCfg.badge;
+      document.getElementById('ow-promo').value = ownerCfg.promo;
+      document.getElementById('ow-title').value = ownerCfg.title;
+      document.getElementById('ow-desc').value = ownerCfg.desc;
+      document.getElementById('ow-ig').value = ownerCfg.ig;
+      document.getElementById('ow-wach').value = ownerCfg.wach;
+      document.getElementById('ow-maps').value = ownerCfg.maps;
+      const m = document.getElementById('owner-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeOwnerModal() {
+      const m = document.getElementById('owner-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    document.getElementById('owner-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      ownerCfg = {
+        ...ownerCfg,
+        ownerWa: document.getElementById('ow-wa').value.trim(),
+        ownerPin: document.getElementById('ow-pin').value.trim() || '2202',
+        timingsText: document.getElementById('ow-timings').value.trim(),
+        timeSlots: document.getElementById('ow-slots').value.trim(),
+        badge: document.getElementById('ow-badge').value.trim(),
+        promo: document.getElementById('ow-promo').value.trim(),
+        title: document.getElementById('ow-title').value.trim(),
+        desc: document.getElementById('ow-desc').value.trim(),
+        ig: document.getElementById('ow-ig').value.trim(),
+        wach: document.getElementById('ow-wach').value.trim(),
+        maps: document.getElementById('ow-maps').value.trim()
+      };
+      storageSet('hafrus_owner_v4', ownerCfg);
+      applyOwnerConfig();
+      closeOwnerModal();
+      showToast('Timings, WhatsApp, Offer & Social links saved!');
+    });
+
+    // =========================================================================
+    // 4B. OWNER PIN MODE & 1-CLICK LIVE SITE EXPORT
+    // =========================================================================
+    function openPinModal() {
+      if (document.body.classList.contains('owner-mode')) {
+        return showToast('Owner Mode is already unlocked!');
+      }
+      document.getElementById('owner-pin-input').value = '';
+      const m = document.getElementById('owner-pin-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      setTimeout(() => document.getElementById('owner-pin-input').focus(), 60);
+    }
+
+    function closePinModal() {
+      const m = document.getElementById('owner-pin-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    document.getElementById('owner-pin-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const entered = (document.getElementById('owner-pin-input').value || '').trim();
+      const expected = ownerCfg.ownerPin || '2202';
+      if (entered === expected) {
+        document.body.classList.add('owner-mode');
+        closePinModal();
+        showToast('Owner Mode Unlocked! Edit freely & click "Download Live Site" to update GitHub.');
+      } else {
+        showToast('Incorrect Owner PIN. Try again.');
+      }
+    });
+
+    function exitOwnerMode() {
+      document.body.classList.remove('owner-mode');
+      showToast('Owner Mode locked. Viewing as a guest.');
+    }
+
+    function downloadLiveWebsite() {
+      const clone = document.documentElement.cloneNode(true);
+      const bakedScript = clone.querySelector('#hafrus-baked-data');
+      if (bakedScript) {
+        bakedScript.textContent = JSON.stringify({
+          signatures: signatures,
+          ownerCfg: ownerCfg,
+          menuItems: MENU_ITEMS
+        });
+      }
+
+      const clonedBody = clone.querySelector('body');
+      if (clonedBody) clonedBody.classList.remove('owner-mode');
+
+      ['sig-editor-modal', 'custom-dish-modal', 'owner-modal', 'owner-pin-modal', 'menu-editor-modal', 'confirm-modal'].forEach(id => {
+        const m = clone.querySelector('#' + id);
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+      });
+
+      const introEl = clone.querySelector('#intro-overlay');
+      if (introEl) introEl.removeAttribute('style');
+
+      clone.querySelectorAll('video').forEach(v => {
+        if (v.getAttribute('src') && v.getAttribute('src').startsWith('blob:')) {
+          v.removeAttribute('src');
+          v.classList.add('hidden');
+        }
+      });
+
+      const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded live index.html with all your menu, timings & offers baked in!');
+    }
+
+    // =========================================================================
+    // 5. COURSE-SORTED HAFRUS MENU (STARTER -> DESSERT)
+    // =========================================================================
+    const DEFAULT_MENU_ITEMS = [
+      // 1. Soups & Starters
+      { name: 'Cream of Chicken Soup', cat: 'Soups & Starters', price: 120, available: true },
+      { name: 'Boneless Chicken 65', cat: 'Soups & Starters', price: 180, available: true },
+      { name: 'Chicken Tikka', cat: 'Soups & Starters', price: 215, available: true },
+      { name: 'Malai Tikka', cat: 'Soups & Starters', price: 220, available: true },
+      { name: 'Pepper Chicken Dry', cat: 'Soups & Starters', price: 260, available: true },
+      { name: 'Honey Chilli Chicken', cat: 'Soups & Starters', price: 215, available: true },
+      { name: 'Dragon Chicken', cat: 'Soups & Starters', price: 240, available: true },
+      { name: 'Japan Chicken', cat: 'Soups & Starters', price: 350, available: true },
+      { name: 'Paneer Tikka', cat: 'Soups & Starters', price: 240, available: true },
+      { name: 'Prawn Fry', cat: 'Soups & Starters', price: 215, available: false },
+      { name: 'Chinese Chilli Prawns', cat: 'Soups & Starters', price: 240, available: false },
+      { name: 'Boneless Fish 65', cat: 'Soups & Starters', price: 200, available: false },
+      { name: 'Mutton Chukka', cat: 'Soups & Starters', price: 350, available: false },
+
+      // 2. Grill & Tandoor (Full portions only; no half portions)
+      { name: 'Shawarma Chicken Roll', cat: 'Grill & Tandoor', price: 100, available: true },
+      { name: 'Peri Peri Shawarma Plate', cat: 'Grill & Tandoor', price: 175, available: true },
+      { name: 'Grill Chicken (Full)', cat: 'Grill & Tandoor', price: 580, available: true },
+      { name: 'Barbeque Chicken (Full)', cat: 'Grill & Tandoor', price: 585, available: true },
+      { name: 'Barbeque Chicken (Half)', cat: 'Grill & Tandoor', price: 290, available: false },
+      { name: 'Tandoor Chicken (Half)', cat: 'Grill & Tandoor', price: 285, available: false },
+
+      // 3. Gravies (Chicken & Paneer varieties)
+      { name: 'Butter Chicken Masala', cat: 'Gravies', price: 310, available: true },
+      { name: 'Chettinad Chicken Masala', cat: 'Gravies', price: 260, available: true },
+      { name: 'Pallipalayam Chicken Gravy', cat: 'Gravies', price: 260, available: true },
+      { name: 'Kadai Chicken Gravy', cat: 'Gravies', price: 260, available: true },
+      { name: 'Chettinadu Paneer Masala', cat: 'Gravies', price: 280, available: true },
+      { name: 'Paneer Butter Masala', cat: 'Gravies', price: 350, available: true },
+
+      // 4. Parotta & Naan (All Parotta, Naan & Chicken varieties)
+      { name: 'Nool Parotta', cat: 'Parotta & Naan', price: 35, available: true },
+      { name: 'Chicken Ceylon Parotta', cat: 'Parotta & Naan', price: 110, available: true },
+      { name: 'Chicken Kari Dosa', cat: 'Parotta & Naan', price: 150, available: true },
+      { name: 'Chicken Kari Parotta', cat: 'Parotta & Naan', price: 180, available: true },
+      { name: 'Chicken Kothu Parotta', cat: 'Parotta & Naan', price: 190, available: true },
+      { name: 'Vaazhalai Ezhlai Parotta', cat: 'Parotta & Naan', price: 200, available: true },
+      { name: 'Manchatti Parotta', cat: 'Parotta & Naan', price: 240, available: true },
+      { name: 'Butter Naan', cat: 'Parotta & Naan', price: 70, available: true },
+      { name: 'Garlic Naan', cat: 'Parotta & Naan', price: 75, available: true },
+      { name: 'Mutton Kari Dosa', cat: 'Parotta & Naan', price: 250, available: false },
+
+      // 5. Biriyani, Rice & Noodles
+      { name: 'Chicken Biriyani Jeera Samba', cat: 'Biriyani, Rice & Noodles', price: 225, available: true },
+      { name: '65 Chicken Biriyani', cat: 'Biriyani, Rice & Noodles', price: 225, available: true },
+      { name: 'Chicken Biriyani Special', cat: 'Biriyani, Rice & Noodles', price: 255, available: true },
+      { name: 'Bucket Chicken Biriyani', cat: 'Biriyani, Rice & Noodles', price: 900, available: true },
+      { name: 'Ghee Rice with Pepper Chicken', cat: 'Biriyani, Rice & Noodles', price: 200, available: true },
+      { name: 'Mushroom Biriyani', cat: 'Biriyani, Rice & Noodles', price: 160, available: true },
+      { name: 'Chicken Fried Rice', cat: 'Biriyani, Rice & Noodles', price: 170, available: true },
+      { name: 'Schezwan Chicken Noodles', cat: 'Biriyani, Rice & Noodles', price: 180, available: true },
+      { name: 'Egg Biriyani Jeera Samba', cat: 'Biriyani, Rice & Noodles', price: 170, available: false },
+      { name: 'Mutton Biriyani Jeera Samba', cat: 'Biriyani, Rice & Noodles', price: 315, available: false },
+      { name: 'Bucket Mutton Biriyani', cat: 'Biriyani, Rice & Noodles', price: 1399, available: false },
+      { name: 'Onam Sadya', cat: 'Biriyani, Rice & Noodles', price: 150, available: false },
+
+      // 6. Desserts & Specialty Beverages
+      { name: 'Shahi Thukda', cat: 'Desserts', price: 80, available: true },
+      { name: 'Fruit Custard', cat: 'Desserts', price: 100, available: true },
+      { name: 'Brownie With Ice Cream', cat: 'Desserts', price: 200, available: false },
+      { name: 'Mint Lime Soda', cat: 'Beverages', price: 85, available: false },
+      { name: 'Blue Mojito', cat: 'Beverages', price: 100, available: false },
+      { name: 'Blueberry Crush', cat: 'Beverages', price: 110, available: false },
+      { name: 'Cold Chocolate Coffee', cat: 'Beverages', price: 150, available: false }
+    ];
+
+    let MENU_ITEMS = storageGet('hafrus_menu_v4', BAKED.menuItems || DEFAULT_MENU_ITEMS);
+    const CATEGORIES = ['All', 'Soups & Starters', 'Grill & Tandoor', 'Gravies', 'Parotta & Naan', 'Biriyani, Rice & Noodles', 'Desserts'];
+    let activeCategory = 'All';
+    let cart = {};
+    let customRequests = [];
+
+    function switchHubTab(tab) {
+      const isMenu = tab === 'menu';
+      document.getElementById('hub-tab-menu').classList.toggle('hidden', !isMenu);
+      document.getElementById('hub-tab-table').classList.toggle('hidden', isMenu);
+
+      document.getElementById('tab-btn-menu').className = isMenu
+        ? 'py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.14em] bg-gradient-to-r from-gold-bright to-gold-deep text-obsidian transition-all'
+        : 'py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.14em] text-ivory/80 hover:text-gold-bright transition-all';
+
+      document.getElementById('tab-btn-table').className = !isMenu
+        ? 'py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.14em] bg-gradient-to-r from-gold-bright to-gold-deep text-obsidian transition-all'
+        : 'py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-[0.14em] text-ivory/80 hover:text-gold-bright transition-all';
+    }
+
+    function renderMenuCategories() {
+      document.getElementById('menu-categories').innerHTML = CATEGORIES.map(cat => `
+        <button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${cat === activeCategory ? 'bg-emerald-bright text-obsidian shadow-emerald-glow' : 'bg-obsidian-card border border-gold-deep/40 text-ivory/85 hover:border-gold-bright hover:text-gold-bright'}">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderMenuCategories();
+      renderMenuGrid();
+    }
+
+    function renderMenuGrid() {
+      const q = (document.getElementById('menu-search').value || '').trim().toLowerCase();
+      const filtered = MENU_ITEMS.filter(item =>
+        item.available &&
+        (activeCategory === 'All' || item.cat === activeCategory) &&
+        (!q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q))
+      );
+
+      const grid = document.getElementById('menu-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-ivory/70">No available dishes matched "${q}". Try clicking <strong>Request Specialty / Unavailable Dish</strong> above!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.name] ? cart[item.name].qty : 0;
+        const safeName = item.name.replace(/'/g, "\\'");
+        return `
+          <div class="obsidian-glass rounded-2xl p-5 border ${qty > 0 ? 'border-emerald-bright shadow-emerald-glow' : 'border-gold-deep/35 hover:border-gold-mid'} transition-all flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-bright">${item.cat}</span>
+              <h4 class="font-bodoni font-extrabold text-xl text-white mt-1 leading-snug">${item.name}</h4>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-gold-deep/20">
+              <span class="font-cinzel font-black text-xl text-gold-bright">&#8377;${item.price}</span>
+              ${qty === 0
+                ? `<button type="button" onclick="addToCart('${safeName}', ${item.price})" class="px-4 py-2 rounded-xl bg-obsidian border border-gold-mid/65 text-xs font-bold uppercase tracking-wider text-gold-bright hover:bg-gold-mid hover:text-obsidian transition-all">+ Add</button>`
+                : `<div class="flex items-center gap-2 bg-obsidian rounded-xl border border-emerald-bright px-2 py-1">
+                     <button type="button" onclick="changeQty('${safeName}', -1)" class="w-6 h-6 rounded-lg bg-obsidian-elevated text-gold-bright font-bold hover:bg-gold-mid hover:text-obsidian">&minus;</button>
+                     <span class="text-xs font-bold text-white min-w-[18px] text-center">${qty}</span>
+                     <button type="button" onclick="changeQty('${safeName}', 1)" class="w-6 h-6 rounded-lg bg-emerald-bright text-obsidian font-bold">+</button>
+                   </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(name, price) {
+      if (!cart[name]) cart[name] = { price, qty: 0 };
+      cart[name].qty += 1;
+      renderMenuGrid();
+      updateStickyBar();
+    }
+
+    function changeQty(name, delta) {
+      if (!cart[name]) return;
+      cart[name].qty += delta;
+      if (cart[name].qty <= 0) delete cart[name];
+      renderMenuGrid();
+      updateStickyBar();
+    }
+
+    // =========================================================================
+    // 5B. OWNER MENU EDITOR
+    // =========================================================================
+    function openMenuEditorModal() {
+      renderMenuEditorList();
+      const m = document.getElementById('menu-editor-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeMenuEditorModal() {
+      const m = document.getElementById('menu-editor-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function saveMenuChanges() {
+      storageSet('hafrus_menu_v4', MENU_ITEMS);
+      renderMenuGrid();
+      renderMenuEditorList();
+    }
+
+    function renderMenuEditorList() {
+      const q = (document.getElementById('menu-editor-search').value || '').trim().toLowerCase();
+      const container = document.getElementById('menu-editor-list');
+      const rows = MENU_ITEMS
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => !q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q));
+
+      container.innerHTML = rows.map(({ item, idx }) => `
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 p-3 rounded-2xl bg-obsidian border ${item.available ? 'border-emerald-bright/35' : 'border-gold-deep/30 opacity-80'}">
+          <div class="sm:col-span-5">
+            <input type="text" value="${item.name.replace(/"/g, '&quot;')}" onchange="updateDishField(${idx}, 'name', this.value)" class="w-full rounded-lg bg-obsidian-elevated border border-gold-deep/30 px-2.5 py-1.5 text-xs font-bold text-white" />
+            <span class="text-[10px] text-ivory/55 pl-1">${item.cat}</span>
+          </div>
+          <div class="sm:col-span-2 flex items-center gap-1">
+            <span class="text-xs font-bold text-gold-bright">&#8377;</span>
+            <input type="number" min="1" value="${item.price}" onchange="updateDishField(${idx}, 'price', Number(this.value))" class="w-full rounded-lg bg-obsidian-elevated border border-gold-deep/30 px-2 py-1.5 text-xs font-bold text-gold-bright" />
+          </div>
+          <div class="sm:col-span-3">
+            <button type="button" onclick="toggleDishAvailability(${idx})" class="w-full py-1.5 px-2.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${item.available ? 'bg-emerald-deep/60 border border-emerald-bright text-emerald-bright' : 'bg-gold-mid/15 border border-gold-deep/50 text-gold-bright'}">
+              ${item.available ? '● Available' : '○ Unavailable'}
+            </button>
+          </div>
+          <div class="sm:col-span-2 text-right">
+            <button type="button" onclick="deleteMenuDish(${idx})" class="px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-500/50 text-[10px] font-bold uppercase text-red-300 hover:bg-red-500 hover:text-white">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleDishAvailability(idx) {
+      MENU_ITEMS[idx].available = !MENU_ITEMS[idx].available;
+      saveMenuChanges();
+      showToast(`${MENU_ITEMS[idx].name} marked ${MENU_ITEMS[idx].available ? 'Available' : 'Unavailable'}.`);
+    }
+
+    function updateDishField(idx, field, value) {
+      if (field === 'price' && (!value || value < 1)) return;
+      MENU_ITEMS[idx][field] = typeof value === 'string' ? value.trim() : value;
+      saveMenuChanges();
+      showToast('Menu item updated!');
+    }
+
+    function deleteMenuDish(idx) {
+      const removed = MENU_ITEMS.splice(idx, 1)[0];
+      saveMenuChanges();
+      showToast(`Deleted "${removed.name}" from menu.`);
+    }
+
+    function resetMenuToDefault() {
+      MENU_ITEMS = JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS));
+      saveMenuChanges();
+      showToast('Menu restored to default Hafrus price list.');
+    }
+
+    document.getElementById('add-dish-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-dish-name').value.trim();
+      const cat = document.getElementById('new-dish-cat').value;
+      const price = Number(document.getElementById('new-dish-price').value);
+      if (!name || !price) return;
+      MENU_ITEMS.unshift({ name, cat, price, available: true });
+      document.getElementById('new-dish-name').value = '';
+      document.getElementById('new-dish-price').value = '';
+      saveMenuChanges();
+      showToast(`Added "${name}" (₹${price}) to Available Menu!`);
+    });
+
+    // =========================================================================
+    // 5C. CUSTOM & UNAVAILABLE DISH REQUESTS
+    // =========================================================================
+    function openCustomDishModal() {
+      renderUnavailableList();
+      const m = document.getElementById('custom-dish-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeCustomDishModal() {
+      const m = document.getElementById('custom-dish-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function renderUnavailableList() {
+      const unavail = MENU_ITEMS.filter(i => !i.available);
+      const list = document.getElementById('unavailable-list');
+      if (!unavail.length) {
+        list.innerHTML = '<p class="col-span-full text-xs text-ivory/65">All menu items are currently available!</p>';
+        return;
+      }
+      list.innerHTML = unavail.map(item => {
+        const safeName = item.name.replace(/'/g, "\\'");
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-obsidian border border-gold-deep/40">
+            <div>
+              <span class="text-xs font-bold text-white block">${item.name}</span>
+              <span class="text-[10px] text-ivory/60 block">${item.cat}</span>
+              <span class="text-[11px] font-bold text-gold-bright">&#8377;${item.price}</span>
+            </div>
+            <button type="button" onclick="addUnavailableRequest('${safeName}', ${item.price})" class="px-3 py-1.5 rounded-xl bg-gold-mid/20 border border-gold-mid text-[10px] font-bold uppercase tracking-wider text-gold-bright hover:bg-gold-mid hover:text-obsidian transition-all">
+              + Request
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addUnavailableRequest(name, price) {
+      const existing = customRequests.find(r => r.name === name);
+      if (existing) existing.qty += 1;
+      else customRequests.push({ name, price, qty: 1 });
+      renderCustomRequestsBox();
+      updateStickyBar();
+      showToast(`Added "${name}" to Custom Requests!`);
+    }
+
+    function addFreeformCustomRequest() {
+      const input = document.getElementById('custom-dish-input');
+      const val = (input.value || '').trim();
+      if (!val) return showToast('Please enter a custom dish or special request.');
+      customRequests.push({ name: val, price: 0, qty: 1 });
+      input.value = '';
+      renderCustomRequestsBox();
+      updateStickyBar();
+      closeCustomDishModal();
+      showToast(`Custom request "${val}" added!`);
+    }
+
+    function removeCustomRequest(idx) {
+      customRequests.splice(idx, 1);
+      renderCustomRequestsBox();
+      updateStickyBar();
+    }
+
+    function renderCustomRequestsBox() {
+      const box = document.getElementById('custom-requests-box');
+      const list = document.getElementById('custom-requests-list');
+      if (!customRequests.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      list.innerHTML = customRequests.map((r, i) => `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-obsidian border border-gold-deep/35 text-xs">
+          <span class="font-semibold text-white">${r.qty}x ${r.name} ${r.price > 0 ? `<span class="text-gold-bright">(Est. ₹${r.price * r.qty})</span>` : '<span class="text-emerald-bright">(Chef Quote)</span>'}</span>
+          <button type="button" onclick="removeCustomRequest(${i})" class="text-[10px] font-bold uppercase text-red-400 hover:text-red-300">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. TABLE RESERVATION (2-DAY ADVANCE RULE + 5% WEBSITE OFFER + WHATSAPP)
+    // =========================================================================
+    let selectedTable = null;
+    let minAllowedDateStr = '';
+    let lastBookingText = '';
+
+    function initMinDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + 2);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      minAllowedDateStr = `${yyyy}-${mm}-${dd}`;
+
+      const dateInput = document.getElementById('res-date');
+      if (dateInput) {
+        dateInput.min = minAllowedDateStr;
+        if (!dateInput.value || dateInput.value < minAllowedDateStr) {
+          dateInput.value = minAllowedDateStr;
+        }
+      }
+      const label = document.getElementById('earliest-date-label');
+      if (label) {
+        label.textContent = d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      }
+    }
+
+    function selectTable(id, cap) {
+      selectedTable = { id, cap };
+      document.querySelectorAll('.table-node').forEach(btn => {
+        btn.classList.toggle('table-selected', btn.dataset.table === id);
+      });
+      const display = document.getElementById('selected-table-display');
+      display.textContent = `${id} — ${cap}-Seater Table Selected`;
+      display.className = 'w-full rounded-xl bg-emerald-deep/40 border border-emerald-bright px-4 py-3 text-xs font-bold text-emerald-bright';
+
+      const guestsInput = document.getElementById('res-guests');
+      guestsInput.max = cap;
+      if (Number(guestsInput.value) > cap) guestsInput.value = cap;
+
+      updateStickyBar();
+      showToast(`Selected Table ${id} (${cap}-Seater)`);
+    }
+
+    function clampPartySize() {
+      const guestsInput = document.getElementById('res-guests');
+      const maxCap = selectedTable ? selectedTable.cap : 6;
+      if (Number(guestsInput.value) > maxCap) {
+        guestsInput.value = maxCap;
+        showToast(`Party size capped at ${maxCap} for selected table.`);
+      }
+      if (Number(guestsInput.value) < 1) guestsInput.value = 1;
+    }
+
+    function getOrderStats() {
+      let count = 0;
+      let subtotal = 0;
+      Object.values(cart).forEach(item => {
+        count += item.qty;
+        subtotal += item.price * item.qty;
+      });
+      customRequests.forEach(r => {
+        count += r.qty;
+        subtotal += (r.price || 0) * r.qty;
+      });
+      const discount = Math.round(subtotal * 0.05);
+      const netTotal = Math.max(subtotal - discount, 0);
+      return { count, subtotal, discount, netTotal };
+    }
+
+    function updateStickyBar() {
+      const { count, subtotal, netTotal } = getOrderStats();
+      document.getElementById('tab-dish-count').textContent = count;
+      document.getElementById('tab-table-badge').textContent = selectedTable ? selectedTable.id : 'None';
+
+      const foodBadge = document.getElementById('bar-step-food');
+      if (count > 0) {
+        foodBadge.innerHTML = `&#9745; Food: ${count} item${count > 1 ? 's' : ''} (&#8377;${netTotal} <span class="text-gold-bright">• 5% Off</span>)`;
+        foodBadge.className = 'px-3 py-1.5 rounded-xl bg-emerald-deep/45 border border-emerald-bright text-emerald-bright';
+      } else {
+        foodBadge.innerHTML = `&#9744; Food: 0 items (&#8377;0)`;
+        foodBadge.className = 'px-3 py-1.5 rounded-xl bg-obsidian border border-gold-deep/45 text-ivory/75';
+      }
+
+      const dateVal = document.getElementById('res-date').value;
+      const validDate = dateVal && dateVal >= minAllowedDateStr;
+      const tableBadge = document.getElementById('bar-step-table');
+      if (selectedTable && validDate) {
+        tableBadge.innerHTML = `&#9745; Table: ${selectedTable.id} (${selectedTable.cap}p) &bull; ${dateVal}`;
+        tableBadge.className = 'px-3 py-1.5 rounded-xl bg-emerald-deep/45 border border-emerald-bright text-emerald-bright';
+      } else {
+        tableBadge.innerHTML = `&#9744; Table: ${selectedTable ? selectedTable.id : 'Not Selected'}`;
+        tableBadge.className = 'px-3 py-1.5 rounded-xl bg-obsidian border border-gold-deep/45 text-ivory/75';
+      }
+    }
+
+    function confirmAndSendWhatsApp() {
+      const { count, subtotal, discount, netTotal } = getOrderStats();
+      if (count === 0) {
+        switchHubTab('menu');
+        document.getElementById('booking-hub').scrollIntoView({ behavior: 'smooth' });
+        return showToast('Please add at least 1 dish before confirming your table!');
+      }
+
+      if (!selectedTable) {
+        switchHubTab('table');
+        document.getElementById('booking-hub').scrollIntoView({ behavior: 'smooth' });
+        return showToast('Please select a table (T1–T11) on the floor plan!');
+      }
+
+      const name = (document.getElementById('res-name').value || '').trim();
+      const waRaw = (document.getElementById('res-whatsapp').value || '').replace(/\D/g, '');
+      const dateVal = document.getElementById('res-date').value;
+      const timeVal = document.getElementById('res-time').value;
+      const guestsVal = document.getElementById('res-guests').value || '2';
+
+      if (!dateVal || dateVal < minAllowedDateStr) {
+        switchHubTab('table');
+        return showToast(`Bookings must be at least 2 days in advance (earliest: ${minAllowedDateStr}).`);
+      }
+      if (!name) {
+        switchHubTab('table');
+        document.getElementById('res-name').focus();
+        return showToast('Please enter your Guest Name.');
+      }
+      if (waRaw.length < 10) {
+        switchHubTab('table');
+        document.getElementById('res-whatsapp').focus();
+        return showToast('Please enter a valid 10+ digit WhatsApp Number.');
+      }
+
+      const refId = 'HFR-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const lines = [
+        `*HAFRUS RESTAURANT (ஹாஃப்ருஸ்)*`,
+        `*DINE-IN TABLE & FOOD PRE-ORDER*`,
+        `Booking Ref: ${refId}`,
+        `--------------------------------`,
+        `Guest Name: ${name}`,
+        `Guest WhatsApp: ${waRaw}`,
+        `Table: ${selectedTable.id} (${selectedTable.cap}-Seater)`,
+        `Party Size: ${guestsVal} Guests`,
+        `Date: ${dateVal} | Time: ${timeVal}`,
+        `--------------------------------`,
+        `*PRE-ORDERED MENU ITEMS:*`
+      ];
+
+      Object.entries(cart).forEach(([dish, info]) => {
+        lines.push(`• ${info.qty}x ${dish} — ₹${info.price * info.qty}`);
+      });
+
+      if (customRequests.length) {
+        lines.push(``);
+        lines.push(`*SPECIALTY / CUSTOM REQUESTS (Kitchen Approval):*`);
+        customRequests.forEach(r => {
+          lines.push(`• ${r.qty}x ${r.name}${r.price > 0 ? ` (Est. ₹${r.price * r.qty})` : ''}`);
+        });
+      }
+
+      lines.push(`--------------------------------`);
+      lines.push(`Subtotal: ₹${subtotal}`);
+      lines.push(`Website Booking Offer (5% Off): -₹${discount}`);
+      lines.push(`*Estimated Total (After 5% Off): ₹${netTotal}*`);
+      lines.push(`Sent via Hafrus Official Website`);
+
+      lastBookingText = lines.join('\n');
+
+      document.getElementById('pass-id').textContent = `Reference ID: ${refId}`;
+      document.getElementById('pass-summary').textContent = lastBookingText;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+
+      reopenBookingWhatsApp();
+    }
+
+    function reopenBookingWhatsApp() {
+      const cleanOwner = (ownerCfg.ownerWa || '919342785177').replace(/\D/g, '');
+      window.open(`https://wa.me/${cleanOwner}?text=${encodeURIComponent(lastBookingText)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyBookingSummary() {
+      copyTextSafe(lastBookingText, 'Booking summary copied to clipboard!');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function() {
+      initIntroCanvas();
+      initIntroVideoOrFallback();
+      initHeroCanvas();
+      initSigCanvas();
+      initOfferCanvas();
+      applyOwnerConfig();
+      initMinDate();
+      renderMenuCategories();
+      renderMenuGrid();
+      updateSignatureUI(0, 0.5);
+      updateStickyBar();
+      window.addEventListener('scroll', handleSignatureScroll, { passive: true });
+    };
+  </script>
+</body>
+</html>
